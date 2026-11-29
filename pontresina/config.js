@@ -32,6 +32,7 @@ window.SITE_CONFIG = {
   // Fotos: Dateien in den Ordner /fotos hochladen und hier eintragen.
   // Erstes Foto = Titelbild. Reihenfolge = Reihenfolge in der Galerie.
   fotos: [
+    { datei: "fotos/16_kaffee_balkon.webp", text: "Morgenkaffee auf dem Balkon" },
     { datei: "fotos/10_wohnraum.webp", text: "Wohnraum mit Fensterfront zum Balkon" },
     { datei: "fotos/01_balkon.webp", text: "Blick vom Südbalkon auf Bach, Lärchenwald und Bernina Express" },
     { datei: "fotos/11_balkon_liegestuhl.webp", text: "Liegestuhl auf dem Südbalkon" },
@@ -40,7 +41,6 @@ window.SITE_CONFIG = {
     { datei: "fotos/02_kueche.webp", text: "Küche mit Jura-Kaffeevollautomat und Holzdecke" },
     { datei: "fotos/14_zimmer_einzelbett.webp", text: "Zimmer mit Einzelbett unter der Holzdecke" },
     { datei: "fotos/15_treppe.webp", text: "Holztreppe ins obere Geschoss" },
-    { datei: "fotos/16_kaffee_balkon.webp", text: "Morgenkaffee auf dem Balkon" },
     { datei: "fotos/03_haus_winter.webp", text: "Chesa Romana im Winter" },
     { datei: "fotos/04_bernina_winter.webp", text: "Bernina-Linie im Winter, direkt beim Haus" },
     { datei: "fotos/05_steinbock.webp", text: "Steinböcke oberhalb von Pontresina" },
