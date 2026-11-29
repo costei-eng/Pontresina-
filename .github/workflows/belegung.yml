@@ -1,0 +1,33 @@
+name: Belegung aktualisieren
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"   # alle 4 Stunden
+  workflow_dispatch: {}       # von Hand starten: Actions -> Belegung aktualisieren -> Run workflow
+
+permissions:
+  contents: write
+
+jobs:
+  belegung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kalender holen (nur belegte Tage)
+        env:
+          ICAL_MAENNEDORF_AIRBNB: ${{ secrets.ICAL_MAENNEDORF_AIRBNB }}
+          ICAL_MAENNEDORF_BOOKING: ${{ secrets.ICAL_MAENNEDORF_BOOKING }}
+          ICAL_PONTRESINA_AIRBNB: ${{ secrets.ICAL_PONTRESINA_AIRBNB }}
+          ICAL_PONTRESINA_BOOKING: ${{ secrets.ICAL_PONTRESINA_BOOKING }}
+          ICAL_PONTRESINA_INTERHOME: ${{ secrets.ICAL_PONTRESINA_INTERHOME }}
+        run: python .github/scripts/belegung.py
+      - name: Speichern, falls geändert
+        if: always()
+        run: |
+          git config user.name "Belegung-Bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in maennedorf/belegung.json pontresina/belegung.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || (git commit -m "Belegung aktualisiert" && git push)
