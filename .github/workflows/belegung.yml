@@ -18,8 +18,6 @@ jobs:
           python-version: "3.12"
       - name: Kalender holen (nur belegte Tage)
         env:
-          ICAL_MAENNEDORF_AIRBNB: ${{ secrets.ICAL_MAENNEDORF_AIRBNB }}
-          ICAL_MAENNEDORF_BOOKING: ${{ secrets.ICAL_MAENNEDORF_BOOKING }}
           ICAL_PONTRESINA_AIRBNB: ${{ secrets.ICAL_PONTRESINA_AIRBNB }}
           ICAL_PONTRESINA_BOOKING: ${{ secrets.ICAL_PONTRESINA_BOOKING }}
           ICAL_PONTRESINA_INTERHOME: ${{ secrets.ICAL_PONTRESINA_INTERHOME }}
@@ -29,5 +27,5 @@ jobs:
         run: |
           git config user.name "Belegung-Bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in maennedorf/belegung.json pontresina/belegung.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in pontresina/belegung.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Belegung aktualisiert" && git push)

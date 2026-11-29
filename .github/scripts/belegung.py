@@ -1,6 +1,7 @@
 """Holt die iCal-Kalender (Airbnb, Booking) und schreibt nur die belegten Tage als JSON.
 
-Die Links stehen als GitHub-Secrets (z. B. ICAL_MAENNEDORF_AIRBNB) und erscheinen nie im Repo.
+Männedorf hat eigenes Repo (costei-eng/Maennedorf) mit eigenem Kalender.
+Die Links stehen als GitHub-Secrets (z. B. ICAL_PONTRESINA_AIRBNB) und erscheinen nie im Repo.
 Ausgabe: <ordner>/belegung.json  ->  {"stand": "...", "belegt": ["2026-12-01", ...]}
 """
 import json
@@ -11,7 +12,6 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 OBJEKTE = {
-    "maennedorf": ["ICAL_MAENNEDORF_AIRBNB", "ICAL_MAENNEDORF_BOOKING"],
     "pontresina": ["ICAL_PONTRESINA_AIRBNB", "ICAL_PONTRESINA_BOOKING", "ICAL_PONTRESINA_INTERHOME"],
 }
 TAGE_VORAUS = 400
