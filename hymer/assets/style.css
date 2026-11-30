@@ -133,3 +133,4 @@ dialog#lightbox::backdrop { background: rgba(0,0,0,.9); }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
 .contact a { display: block; text-align: center; padding: 12px; border: 1px solid var(--c-accent); color: var(--c-accent); text-decoration: none; font-weight: 600; }
 .contact a:first-child { background: var(--c-accent); color: #fff; }
+.hero { background-position: 78% 70%; }  /* Front mit HYMER-Schriftzug am Handy sichtbar */
