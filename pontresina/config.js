@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   // Buchungs-Links (öffnen am Handy direkt die App). Leer = Knopf wird nicht angezeigt.
   airbnbUrl: "https://www.airbnb.ch/rooms/37875180",
   bookingUrl: "https://www.booking.com/hotel/ch/apartment-chesa-romana-by-interhome.de.html",  // Inserat läuft über Interhome
-  interhomeUrl: "https://www.interhome.ch/rental/dca0b20d5dc90b10e34cd81c583a6fb7",
+  interhomeUrl: "https://home.tg/go/uqbn0pcmn",
 
   // Preise: auf Anfrage, wie Männedorf. Keine Beträge auf der Seite.
   preise: {
