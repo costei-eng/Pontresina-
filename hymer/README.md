@@ -9,6 +9,6 @@ Ordner für den Camper (privat, Bertram Henning). Angelegt 29.11.2026.
 
 ## Regeln
 - Keine Fahrgestellnummer, kein Kontrollschild, keine Adresse auf öffentlichen Seiten.
-- Kontakt nur Mobil (wie Gästeseiten).
+- Kontakt nur über das Anfrageformular: keine Telefonnummer, kein WhatsApp, keine Mailadresse als Text (Entscheid 30.11.2026).
 - Bilder in `hymer/fotos/`, als WebP verkleinert (max. 1600 px, ohne GPS-Daten).
 - Ziel: Verkauf bis März 2027.

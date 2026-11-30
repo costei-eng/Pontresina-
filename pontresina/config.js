@@ -9,13 +9,13 @@
 window.SITE_CONFIG = {
   objektName: "Ferienwohnung Chesa Romana",
 
-  // Kontakt für Anfragen (öffentlich sichtbar)
+  // Adresse, an die das Anfrageformular die Mail richtet (wird nicht als Text angezeigt)
   kontaktEmail: "bertram.henning@outlook.com",
 
   // Buchungs-Links (öffnen am Handy direkt die App). Leer = Knopf wird nicht angezeigt.
   airbnbUrl: "https://www.airbnb.ch/rooms/37875180",
-  bookingUrl: "https://www.booking.com/hotel/ch/apartment-chesa-romana-by-interhome.de.html",  // Inserat läuft über Interhome
-  interhomeUrl: "https://home.tg/go/uqbn0pcmn",
+  bookingUrl: "",     // bewusst leer (Entscheid 30.11.2026: nur Airbnb)
+  interhomeUrl: "",   // bewusst leer (Entscheid 30.11.2026: nur Airbnb)
 
   // Preise: auf Anfrage, wie Männedorf. Keine Beträge auf der Seite.
   preise: {
