@@ -159,11 +159,15 @@ const UI = {
   web:["Webseite","Website","Sito web","Site web"],
   todo:["wird ergänzt","to be added","da completare","à compléter"],
   lockT:["Kontakte für Gäste","Contacts for guests","Contatti per gli ospiti","Contacts pour les hôtes"],
-  lockP:["Telefonnummern von uns, der Hauswartung und dem Nachbarn. Den Gäste-Code erhalten Sie zusammen mit Ihrem Zugangscode.","Phone numbers for us, the caretaker and the neighbour. You receive the guest code together with your door code.","Numeri di telefono nostri, della custode e del vicino. Il codice ospiti vi arriva insieme al codice d'accesso.","Numéros de téléphone de nous, de la concierge et du voisin. Vous recevez le code invité avec votre code d'accès."],
+  lockP:["Telefonnummern von uns, der Hauswartung und dem Nachbarn. Den Gäste-Code erhalten Sie mit Ihren Anreise-Infos.","Phone numbers for us, the caretaker and the neighbour. You receive the guest code with your arrival information.","Numeri di telefono nostri, della custode e del vicino. Il codice ospiti vi arriva con le informazioni per l'arrivo.","Numéros de téléphone de nous, de la concierge et du voisin. Vous recevez le code invité avec les informations d'arrivée."],
   lockB:["Anzeigen","Show","Mostra","Afficher"],
   lockE:["Der Code stimmt nicht.","Wrong code.","Codice errato.","Code incorrect."],
   lockC:["Gäste-Code","Guest code","Codice ospiti","Code invité"],
   call:["Anrufen","Call","Chiama","Appeler"],
+  wlanT:["WLAN","Wi-Fi","Wi-Fi","Wi-Fi"],
+  wlanP:["Netzname und Passwort erscheinen nach Eingabe des Gäste-Codes. Den Code erhalten Sie mit Ihren Anreise-Infos.","Network name and password appear once you enter the guest code. You receive the code with your arrival information.","Nome della rete e password compaiono dopo aver inserito il codice ospiti. Il codice vi arriva con le informazioni per l'arrivo.","Le nom du réseau et le mot de passe s'affichent après saisie du code invité. Vous recevez le code avec les informations d'arrivée."],
+  net:["Netz","Network","Rete","Réseau"], pw:["Passwort","Password","Password","Mot de passe"],
+  copy:["Passwort kopieren","Copy password","Copia password","Copier le mot de passe"], copied:["Kopiert ✓","Copied ✓","Copiato ✓","Copié ✓"],
   moreR:["Alle Restaurants und Bars im Dorf:","All restaurants and bars in the village:","Tutti i ristoranti e bar del paese:","Tous les restaurants et bars du village :"]
 };
 const TILES = [
@@ -225,8 +229,7 @@ const PAGES = {
     [["Autoverlad Vereina","Vereina car train","Treno navetta Vereina","Train-auto Vereina"],["Ohne Passfahrt: Auto in Klosters-Selfranga auf den Zug verladen. Strassenzustand: strassen.gr.ch","Avoid the passes: load your car onto the train at Klosters-Selfranga. Road conditions: strassen.gr.ch","Senza valichi: caricare l'auto sul treno a Klosters-Selfranga. Stato delle strade: strassen.gr.ch","Sans col : chargez la voiture sur le train à Klosters-Selfranga. État des routes : strassen.gr.ch"],0,"https://www.vereina.ch"],
     [["Mit dem Bus","By bus","In bus","En bus"],["Haltestelle «Pontresina Post», 6 Min. zu Fuss – Linien 1, 2, 10, 701 und 705.","Stop «Pontresina Post», 6-min walk – lines 1, 2, 10, 701 and 705.","Fermata «Pontresina Post», 6 min a piedi – linee 1, 2, 10, 701 e 705.","Arrêt «Pontresina Post», 6 min à pied – lignes 1, 2, 10, 701 et 705."]]
   ], l),
-  wohnung: l => cards([
-    [["WLAN","Wi-Fi","Wi-Fi","Wi-Fi"],["Netzname und Passwort stehen auf dem Aufkleber am iPad.","Network name and password are on the sticker on the iPad.","Nome della rete e password sono sull'adesivo dell'iPad.","Le nom du réseau et le mot de passe figurent sur l'autocollant de l'iPad."]],
+  wohnung: l => `<div class="lock" id="lockw"></div>` + cards([
     [["Jura-Kaffeemaschine","Jura coffee machine","Macchina Jura","Machine à café Jura"],["Vollautomat statt Kapseln – der Umwelt zuliebe. Bohnen für die ersten Tassen stehen bereit, gerne Ihre Lieblingsbohnen mitbringen.","Bean-to-cup instead of capsules – for the environment. Beans for the first cups are ready; feel free to bring your favourite beans.","Macchina automatica invece delle capsule – per l'ambiente. Chicchi per le prime tazze già pronti; portate pure i vostri preferiti.","Machine automatique plutôt que capsules – pour l'environnement. Grains pour les premières tasses fournis ; apportez vos grains préférés."]],
     [["Bettwäsche & Tücher","Bed linen & towels","Biancheria & asciugamani","Linge de lit & serviettes"],["Betten sind frisch bezogen, Frottee- und Küchentücher liegen bereit.","Beds are made up; bath and kitchen towels are provided.","I letti sono pronti; asciugamani e strofinacci sono a disposizione.","Les lits sont faits ; serviettes et linges de cuisine sont fournis."]],
     [["Cheminée","Fireplace","Camino","Cheminée"],["Holz ist inbegriffen. Bitte nur Hartholz (Eiche, Buche) verwenden und vor der Abreise wieder auffüllen.","Firewood is included. Please use hardwood only (oak, beech) and refill before you leave.","La legna è inclusa. Usare solo legno duro (quercia, faggio) e rifornire prima di partire.","Le bois est inclus. Uniquement du bois dur (chêne, hêtre), à remettre avant le départ."]],
@@ -274,7 +277,7 @@ const PAGES = {
 };
 
 /* Geschützte Kontakte: AES-GCM, Schlüssel aus Gäste-Code (PBKDF2). Klartext nicht im Repo; siehe tools/. */
-const LOCKED = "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";
+const LOCKED = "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";
 let unlocked = null;
 async function unlock(code) {
   const b = Uint8Array.from(atob(LOCKED), ch => ch.charCodeAt(0)), enc = new TextEncoder();
@@ -282,13 +285,22 @@ async function unlock(code) {
   const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b.slice(0, 16), iterations: 250000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(16, 28) }, key, b.slice(28))));
 }
-function lockView() {
-  const box = document.getElementById("lock"); if (!box) return; const l = li();
-  if (unlocked) { box.innerHTML = `<div class="cards">${unlocked.map(c => `<div class="c"><h3>${c[0][l]}</h3><p>${c[1][l]}</p>${c[2].length ? `<div class="links">${c[2].map(t => `<a href="tel:${t[1]}">${UI.call[l]} ${t[0]}</a>`).join("")}</div>` : ""}</div>`).join("")}</div>`; return; }
-  box.innerHTML = `<div class="c"><h3>🔒 ${UI.lockT[l]}</h3><p>${UI.lockP[l]}</p><form id="lockf" class="lockf"><input id="lockc" type="text" autocomplete="off" autocapitalize="none" placeholder="${UI.lockC[l]}" aria-label="${UI.lockC[l]}"><button type="submit">${UI.lockB[l]}</button></form><p class="lockerr" id="lockerr"></p></div>`;
-  document.getElementById("lockf").addEventListener("submit", e => { e.preventDefault(); const v = document.getElementById("lockc").value;
+function lockForm(box, t, p) {
+  const l = li();
+  box.innerHTML = `<div class="c"><h3>🔒 ${UI[t][l]}</h3><p>${UI[p][l]}</p><form class="lockf"><input type="text" autocomplete="off" autocapitalize="none" placeholder="${UI.lockC[l]}" aria-label="${UI.lockC[l]}"><button type="submit">${UI.lockB[l]}</button></form><p class="lockerr"></p></div>`;
+  box.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const v = box.querySelector("input").value;
     unlock(v).then(d => { unlocked = d; try { localStorage.setItem("pf_code", v); } catch (x) {} lockView(); })
-      .catch(() => { document.getElementById("lockerr").textContent = UI.lockE[li()]; }); });
+      .catch(() => { box.querySelector(".lockerr").textContent = UI.lockE[li()]; }); });
+}
+function lockView() {
+  const l = li(), k = document.getElementById("lock"), w = document.getElementById("lockw");
+  if (!unlocked) { if (k) lockForm(k, "lockT", "lockP"); if (w) lockForm(w, "wlanT", "wlanP"); return; }
+  if (k) k.innerHTML = `<div class="cards">${unlocked.kontakte.map(c => `<div class="c"><h3>${c[0][l]}</h3><p>${c[1][l]}</p>${c[2].length ? `<div class="links">${c[2].map(t => `<a href="tel:${t[1]}">${UI.call[l]} ${t[0]}</a>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+  if (w) {
+    w.innerHTML = `<div class="c"><h3>📶 ${UI.wlanT[l]}</h3><p>${UI.net[l]}: <b>${unlocked.wlan[0]}</b><br>${UI.pw[l]}: <b>${unlocked.wlan[1]}</b></p><div class="links"><a href="#" id="wcopy">${UI.copy[l]}</a></div></div>`;
+    document.getElementById("wcopy").addEventListener("click", e => { e.preventDefault();
+      (navigator.clipboard ? navigator.clipboard.writeText(unlocked.wlan[1]) : Promise.reject()).then(() => { e.target.textContent = UI.copied[li()]; }).catch(() => {}); });
+  }
 }
 try { const sc = localStorage.getItem("pf_code"); if (sc) unlock(sc).then(d => { unlocked = d; lockView(); }).catch(() => {}); } catch (x) {}
 let lang = "de", favs = [], filt = {trips:null, food:"all", shop:"all"};
@@ -341,7 +353,7 @@ function route(scroll) {
   if (t) {
     document.getElementById("ptitle").textContent = t[2][li()];
     document.getElementById("pbody").innerHTML = PAGES[h](li());
-    if (h === "notfall") lockView();
+    if (h === "notfall" || h === "wohnung") lockView();
   }
   if (scroll !== false) window.scrollTo(0, 0);
 }
