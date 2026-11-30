@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   whatsapp: "41796015781",
 
   // Preis: leer = «Preis auf Anfrage». Beispiel: "CHF 14'900"
-  preis: "",
+  preis: "CHF 29'800",
   preisZusatz: "Verhandlungsbasis · Barzahlung oder Überweisung bei Übergabe",
 
   // Kurze Eckdaten (Kacheln oben)
