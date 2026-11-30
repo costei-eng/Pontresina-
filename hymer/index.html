@@ -113,11 +113,13 @@
       Wir sprechen Deutsch, Englisch und Italienisch.</p>
     <form id="form" novalidate>
       <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>E-Mail (für unsere Antwort)<input type="email" name="email" autocomplete="email" required></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
       <label>Telefon (optional)<input type="tel" name="tel" autocomplete="tel"></label>
       <label>Wunschtermin für die Besichtigung (optional)<input type="date" name="termin"></label>
       <label>Ihre Fragen (optional)<textarea name="text" rows="3"></textarea></label>
       <p class="form-msg" id="form-msg" role="status"></p>
-      <button class="btn btn-block" type="submit">Anfrage per E-Mail öffnen</button>
+      <button class="btn btn-block" type="submit">Anfrage senden</button>
     </form>
   </section>
 

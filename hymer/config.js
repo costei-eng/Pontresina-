@@ -13,6 +13,10 @@ window.SITE_CONFIG = {
   // Keine Telefonnummer, kein WhatsApp (Entscheid 30.11.2026).
   kontaktEmail: "bertram.henning@outlook.com",
 
+  // Web3Forms-Schlüssel (web3forms.com). Ist er gesetzt, geht die Anfrage direkt per Web3Forms
+  // an Bertram, die Mailadresse bleibt verborgen und kontaktEmail kann leer bleiben.
+  web3formsKey: "",
+
   // Preis: leer = «Preis auf Anfrage». Beispiel: "CHF 14'900"
   preis: "CHF 29'800",
   preisZusatz: "Verhandlungsbasis · Barzahlung oder Überweisung bei Übergabe",
