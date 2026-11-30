@@ -10,11 +10,11 @@ window.SITE_CONFIG = {
   objektName: "Ferienwohnung Chesa Romana",
 
   // Adresse, an die das Anfrageformular die Mail richtet (wird nicht als Text angezeigt)
-  kontaktEmail: "bertram.henning@outlook.com",
+  kontaktEmail: "",   // leer: Anfragen laufen über Web3Forms, Adresse bleibt verborgen
 
   // Web3Forms-Schlüssel (web3forms.com). Ist er gesetzt, geht die Anfrage direkt per Web3Forms
   // an Bertram, die Mailadresse bleibt verborgen und kontaktEmail kann leer bleiben.
-  web3formsKey: "",
+  web3formsKey: "41301d19-b551-4ef5-968a-095491fa10aa",
 
   // Buchungs-Links (öffnen am Handy direkt die App). Leer = Knopf wird nicht angezeigt.
   airbnbUrl: "https://www.airbnb.ch/rooms/37875180",
