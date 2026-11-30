@@ -55,6 +55,35 @@
   var d = new Date();
   form.termin.min = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
 
+  /* Versand: mit Web3Forms (Mailadresse bleibt verborgen), sonst Mailprogramm */
+  function senden(subject, body) {
+    var btn = form.querySelector('button[type="submit"]');
+    var mail = form.email ? form.email.value.trim() : "";
+    if (C.web3formsKey) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { msg.textContent = "Bitte eine gültige E-Mail-Adresse angeben."; msg.className = "form-msg err"; return; }
+      if (form.botcheck && form.botcheck.checked) return;
+      btn.disabled = true; msg.textContent = "Wird gesendet …"; msg.className = "form-msg";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ access_key: C.web3formsKey, subject: subject, from_name: "Website " + (C.objektName || ""),
+          name: form.name.value.trim(), email: mail, message: body + "\n\nE-Mail: " + mail })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.success) throw new Error("nok");
+        msg.textContent = "Vielen Dank! Ihre Anfrage ist angekommen. Wir antworten Ihnen per E-Mail.";
+        msg.className = "form-msg"; form.reset();
+      }).catch(function () {
+        msg.textContent = "Senden hat leider nicht geklappt. Bitte versuchen Sie es später nochmals.";
+        msg.className = "form-msg err";
+      }).then(function () { btn.disabled = false; });
+      return;
+    }
+    msg.textContent = "Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage.";
+    msg.className = "form-msg";
+    location.href = "mailto:" + C.kontaktEmail + "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.name.value.trim()) { msg.textContent = "Bitte Ihren Namen angeben."; msg.className = "form-msg err"; return; }
@@ -66,9 +95,6 @@
       (form.tel.value.trim() ? "Telefon: " + form.tel.value.trim() + "\n" : "") + "\n" +
       (form.text.value.trim() ? form.text.value.trim() + "\n\n" : "") +
       "Freundliche Grüsse\n" + form.name.value.trim();
-    msg.textContent = "Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage.";
-    msg.className = "form-msg";
-    location.href = "mailto:" + C.kontaktEmail + "?subject=" + encodeURIComponent("Anfrage " + objekt) +
-      "&body=" + encodeURIComponent(body);
+    senden("Anfrage " + objekt, body);
   });
 })();

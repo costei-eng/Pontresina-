@@ -12,6 +12,10 @@ window.SITE_CONFIG = {
   // Adresse, an die das Anfrageformular die Mail richtet (wird nicht als Text angezeigt)
   kontaktEmail: "bertram.henning@outlook.com",
 
+  // Web3Forms-Schlüssel (web3forms.com). Ist er gesetzt, geht die Anfrage direkt per Web3Forms
+  // an Bertram, die Mailadresse bleibt verborgen und kontaktEmail kann leer bleiben.
+  web3formsKey: "",
+
   // Buchungs-Links (öffnen am Handy direkt die App). Leer = Knopf wird nicht angezeigt.
   airbnbUrl: "https://www.airbnb.ch/rooms/37875180",
   bookingUrl: "",     // bewusst leer (Entscheid 30.11.2026: nur Airbnb)
