@@ -48,12 +48,7 @@
 
   /* ---------- Kontakt ---------- */
   var objekt = C.objektName || "Hymer B654";
-  var links = "";
-  if (C.mobil) links += '<a href="tel:' + C.mobil.replace(/\s/g, "") + '">Anrufen ' + C.mobil + '</a>';
-  if (C.whatsapp) links += '<a href="https://wa.me/' + C.whatsapp + '?text=' +
-    encodeURIComponent("Guten Tag, ich interessiere mich für den " + objekt + ".") +
-    '" target="_blank" rel="noopener">WhatsApp</a>';
-  $("#contact").innerHTML = links;
+  // Kontakt nur über das Formular (keine Telefonnummer, kein WhatsApp).
 
   /* ---------- Anfrage ---------- */
   var form = $("#form"), msg = $("#form-msg");

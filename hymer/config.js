@@ -9,10 +9,9 @@
 window.SITE_CONFIG = {
   objektName: "Hymer B654 (1997)",
 
-  // Kontakt für Anfragen (öffentlich sichtbar)
+  // Adresse, an die das Anfrageformular die Mail richtet (wird nicht als Text angezeigt).
+  // Keine Telefonnummer, kein WhatsApp (Entscheid 30.11.2026).
   kontaktEmail: "bertram.henning@outlook.com",
-  mobil: "+41 79 601 57 81",
-  whatsapp: "41796015781",
 
   // Preis: leer = «Preis auf Anfrage». Beispiel: "CHF 14'900"
   preis: "CHF 29'800",

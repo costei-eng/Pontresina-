@@ -10,7 +10,7 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 ## Regeln
 - Veröffentlicht wird aus Branch `main` (Ordner `/`). Änderungen sind erst live, wenn sie in `main` sind; danach 1–2 Minuten warten und die Live-Seite prüfen.
 - Jeder Text steht in vier Sprachen (DE, EN, IT, FR) – immer alle vier gleich ändern.
-- Kontakt: nur Mobil +41 79 601 57 81 (Anruf, SMS, WhatsApp, Link `https://wa.me/41796015781`). Kein Festnetz angeben.
+- Kontakt: nur über das Anfrageformular. Keine Telefonnummern (auch nicht von Hauswartung), kein WhatsApp-Link, keine Mailadresse als Text auf öffentlichen Seiten (Entscheid 30.11.2026). Telefonnummern gibt Bertram den Gästen bei der Ankunft separat.
 - `Maennedorf/` und `maennedorf/` unterscheiden sich nur in der Gross-/Kleinschreibung. Auf einem Mac (Dateisystem ohne Unterscheidung) nie `git commit -a` oder `git add -A` verwenden, sonst überschreibt die Gästeseite die Weiterleitung. Nur die geänderte Datei einzeln hinzufügen.
 - Bilder liegen in `img/` (Pontresina). `maennedorf/img/` ist Altbestand.
 - Männedorf wird nur noch im Repo `costei-eng/Maennedorf` gepflegt (Seite, Kalender, Secrets).
