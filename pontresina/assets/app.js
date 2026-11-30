@@ -89,6 +89,14 @@
         if (typeof r === "string") { busy[r] = true; return; }
         for (var d = parse(r[0]); d < parse(r[1]); d.setDate(d.getDate() + 1)) busy[iso(d)] = true;
       });
+      // Lücken zwischen zwei Buchungen, die kürzer als der Mindestaufenthalt sind, sind nicht buchbar
+      var min = (C.preise && C.preise.minNaechte) || 1, gap = [], seen = false;
+      for (var g = new Date(), k = 0; k < 450; k++, g.setDate(g.getDate() + 1)) {
+        if (busy[iso(g)]) {
+          if (seen && gap.length && gap.length < min) gap.forEach(function (x) { busy[x] = true; });
+          seen = true; gap = [];
+        } else gap.push(iso(g));
+      }
       $("#cal-stand").textContent = "Stand " + new Date(stand).toLocaleString("de-CH",
         { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     })

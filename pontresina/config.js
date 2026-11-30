@@ -30,6 +30,7 @@ window.SITE_CONFIG = {
   },
 
   // Fotos: Dateien in den Ordner /fotos hochladen und hier eintragen.
+  // Quelle: Fotos von Isabelle (29.11.) und Airbnb-Inserat (30.11.).
   // Erstes Foto = Titelbild. Reihenfolge = Reihenfolge in der Galerie.
   fotos: [
     { datei: "fotos/11_balkon_liegestuhl.webp", text: "Liegestuhl auf dem Südbalkon" },
@@ -38,9 +39,16 @@ window.SITE_CONFIG = {
     { datei: "fotos/01_balkon.webp", text: "Blick vom Südbalkon auf Bach, Lärchenwald und Bernina Express" },
     { datei: "fotos/12_schlafzimmer.webp", text: "Schlafzimmer mit Doppelbett und Blick ins Grüne" },
     { datei: "fotos/13_sitzecke.webp", text: "Sitzecke mit Blick auf den Balkon" },
+    { datei: "fotos/17_cheminee.webp", text: "Wohnzimmer mit Cheminée und TV" },
+    { datei: "fotos/18_wohnen_essen.webp", text: "Wohnen und Essen, Blick zur Küche" },
     { datei: "fotos/02_kueche.webp", text: "Küche mit Jura-Kaffeevollautomat und Holzdecke" },
     { datei: "fotos/14_zimmer_einzelbett.webp", text: "Zimmer mit Einzelbett unter der Holzdecke" },
+    { datei: "fotos/19_bad.webp", text: "Bad mit Badewanne" },
+    { datei: "fotos/20_gaeste_wc.webp", text: "Gäste-WC mit Waschmaschine und Tumbler" },
     { datei: "fotos/15_treppe.webp", text: "Holztreppe ins obere Geschoss" },
+    { datei: "fotos/21_balkon_winter.webp", text: "Winterblick vom Balkon" },
+    { datei: "fotos/22_bach_sommer.webp", text: "Der Bach vor dem Haus im Sommer" },
+    { datei: "fotos/23_haus_sommer.webp", text: "Chesa Romana im Sommer" },
     { datei: "fotos/03_haus_winter.webp", text: "Chesa Romana im Winter" },
     { datei: "fotos/04_bernina_winter.webp", text: "Bernina-Linie im Winter, direkt beim Haus" },
     { datei: "fotos/05_steinbock.webp", text: "Steinböcke oberhalb von Pontresina" },
