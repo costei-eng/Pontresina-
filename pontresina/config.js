@@ -13,9 +13,9 @@ window.SITE_CONFIG = {
   kontaktEmail: "bertram.henning@outlook.com",
 
   // Buchungs-Links (öffnen am Handy direkt die App). Leer = Knopf wird nicht angezeigt.
-  airbnbUrl: "",      // PLATZHALTER: Airbnb-Inserat Pontresina
-  bookingUrl: "",     // PLATZHALTER: Booking.com-Inserat
-  interhomeUrl: "",   // PLATZHALTER: Interhome-Inserat
+  airbnbUrl: "https://www.airbnb.ch/rooms/37875180",
+  bookingUrl: "https://www.booking.com/hotel/ch/apartment-chesa-romana-by-interhome.de.html",  // Inserat läuft über Interhome
+  interhomeUrl: "https://www.interhome.ch/rental/dca0b20d5dc90b10e34cd81c583a6fb7",
 
   // Preise: auf Anfrage, wie Männedorf. Keine Beträge auf der Seite.
   preise: {
