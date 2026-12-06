@@ -21,11 +21,12 @@ jobs:
           ICAL_PONTRESINA_AIRBNB: ${{ secrets.ICAL_PONTRESINA_AIRBNB }}
           ICAL_PONTRESINA_BOOKING: ${{ secrets.ICAL_PONTRESINA_BOOKING }}
           ICAL_PONTRESINA_INTERHOME: ${{ secrets.ICAL_PONTRESINA_INTERHOME }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python .github/scripts/belegung.py
       - name: Speichern, falls geändert
         if: always()
         run: |
           git config user.name "Belegung-Bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in pontresina/belegung.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in pontresina/belegung.json pontresina/aufenthalte.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Belegung aktualisiert" && git push)

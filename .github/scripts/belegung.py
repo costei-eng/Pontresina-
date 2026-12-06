@@ -28,6 +28,22 @@ def datum(wert):
     return datetime.strptime(m.group(1), "%Y%m%d").date() if m else None
 
 
+def aufenthalte(ics):
+    """Liste (start, ende) je Kalendereintrag; ende = Abreisetag."""
+    out = []
+    text = ics.replace("\r\n ", "").replace("\n ", "")
+    for block in text.split("BEGIN:VEVENT")[1:]:
+        start = ende = None
+        for zeile in block.splitlines():
+            if zeile.startswith("DTSTART"):
+                start = datum(zeile.split(":", 1)[-1])
+            elif zeile.startswith("DTEND"):
+                ende = datum(zeile.split(":", 1)[-1])
+        if start:
+            out.append((start, ende or start + timedelta(days=1)))
+    return out
+
+
 def belegte_tage(ics):
     tage = set()
     text = ics.replace("\r\n ", "").replace("\n ", "")
@@ -47,6 +63,74 @@ def belegte_tage(ics):
     return tage
 
 
+def zusammenfassen(roh, heute):
+    """Überlappende Einträge (gleiche Buchung auf mehreren Plattformen) zu einem Aufenthalt.
+    Direkt anschliessende Buchungen bleiben getrennt (eigene Reinigung)."""
+    roh = [(s, e) for s, e in roh
+           if e > heute and (e - s).days <= 60 and (s - heute).days < 330
+           and not (s <= heute and (e - s).days <= 1)]
+    out = []
+    for s, e in sorted(roh):
+        if out and s < out[-1][1]:
+            out[-1][1] = max(out[-1][1], e)
+        else:
+            out.append([s, e])
+    return out
+
+
+def melden(titel, text, klick):
+    thema = os.environ.get("NTFY_TOPIC", "").strip()
+    if not thema:
+        return
+    req = urllib.request.Request(f"https://ntfy.sh/{thema}", data=text.encode("utf-8"), method="POST",
+                                 headers={"Title": titel.encode("utf-8").decode("latin-1", "replace"),
+                                          "Click": klick, "Tags": "broom"})
+    try:
+        urllib.request.urlopen(req, timeout=20)
+    except Exception as e:
+        print(f"Push nicht gesendet ({type(e).__name__})")
+
+
+def reinigung(ordner, roh, heute):
+    """Schreibt <ordner>/aufenthalte.json für die Seite reinigung.html und meldet neue/stornierte
+    Aufenthalte per Push (ntfy). Keine Namen, nur Daten."""
+    pfad = os.path.join(ordner, "aufenthalte.json")
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            alt = json.load(f)
+    except (OSError, ValueError):
+        alt = None
+    jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    alte = {(a["an"], a["ab"]): a for a in (alt or {}).get("aufenthalte", [])}
+    neu = []
+    for s, e in zusammenfassen(roh, heute):
+        k = (s.isoformat(), e.isoformat())
+        neu.append({"an": k[0], "ab": k[1], "neu_seit": alte[k]["neu_seit"] if k in alte else (jetzt if alt else None)})
+    neue_keys = {(a["an"], a["ab"]) for a in neu}
+    storniert = [a for k, a in alte.items() if k not in neue_keys and date.fromisoformat(a["an"]) > heute]
+    for a in (alt or {}).get("storniert", []):  # Stornos 14 Tage lang anzeigen
+        if (a["an"], a["ab"]) not in neue_keys and a.get("seit", jetzt) >= (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%MZ"):
+            storniert.append(a)
+    storniert = [{"an": a["an"], "ab": a["ab"], "seit": a.get("seit", jetzt)} for a in storniert]
+    storniert = list({(a["an"], a["ab"]): a for a in storniert}.values())
+    daten = {"stand": jetzt, "aufenthalte": neu, "storniert": storniert}
+    if alt and alt.get("aufenthalte") == neu and alt.get("storniert") == storniert:
+        return
+    with open(pfad, "w", encoding="utf-8") as f:
+        json.dump(daten, f, ensure_ascii=False, indent=1)
+    if alt is None:
+        print(f"{ordner}: {len(neu)} Aufenthalte als Ausgangslage gespeichert (keine Meldung)")
+        return
+    seite = f"https://costei-eng.github.io/Pontresina-/{ordner}/reinigung.html"
+    d = lambda x: date.fromisoformat(x).strftime("%d.%m.")
+    for a in neu:
+        if (a["an"], a["ab"]) not in alte:
+            melden("Neue Buchung Pontresina", f"{d(a['an'])}-{d(a['ab'])}{a['ab'][:4]} – Nachricht an Ana bereit", seite)
+    for a in storniert:
+        if (a["an"], a["ab"]) in alte:
+            melden("Storno Pontresina", f"{d(a['an'])}-{d(a['ab'])}{a['ab'][:4]} – Absage an Ana bereit", seite)
+
+
 def main():
     heute = date.today()
     grenze = heute + timedelta(days=TAGE_VORAUS)
@@ -57,13 +141,17 @@ def main():
         if not urls:
             print(f"{ordner}: kein Kalender-Link hinterlegt, übersprungen")
             continue
-        tage = set()
+        tage, roh = set(), []
         for u in urls:
             try:
-                tage |= belegte_tage(lade(u))
+                ics = lade(u)
+                tage |= belegte_tage(ics)
+                roh += aufenthalte(ics)
             except Exception as e:  # Link nie ausgeben
                 fehler += 1
                 print(f"{ordner}: ein Kalender konnte nicht geladen werden ({type(e).__name__})")
+        if not fehler:  # nur mit vollständigen Daten, sonst falsche «Stornos»
+            reinigung(ordner, roh, heute)
         liste = sorted(t.isoformat() for t in tage if heute <= t <= grenze)
         os.makedirs(ordner, exist_ok=True)
         pfad = os.path.join(ordner, "belegung.json")
