@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
@@ -121,14 +122,18 @@ def reinigung(ordner, roh, heute):
     if alt is None:
         print(f"{ordner}: {len(neu)} Aufenthalte als Ausgangslage gespeichert (keine Meldung)")
         return
-    seite = f"https://costei-eng.github.io/Pontresina-/{ordner}/reinigung.html"
     d = lambda x: date.fromisoformat(x).strftime("%d.%m.")
+    dy = lambda x: date.fromisoformat(x).strftime("%d.%m.%Y")
+    wa = lambda t: "https://wa.me/?text=" + urllib.parse.quote(t)
+    gruss = "\nLiebe Grüsse\nBertram"
     for a in neu:
         if (a["an"], a["ab"]) not in alte:
-            melden("Neue Buchung Pontresina", f"{d(a['an'])}-{d(a['ab'])}{a['ab'][:4]} – Nachricht an Ana bereit", seite)
+            text = f"Hallo Ana\nWir haben eine Buchung vom {d(a['an'])}-{dy(a['ab'])}\nBitte um Reinigung am {dy(a['ab'])}{gruss}"
+            melden("Neue Buchung Pontresina - an Ana senden", text, wa(text))
     for a in storniert:
         if (a["an"], a["ab"]) in alte:
-            melden("Storno Pontresina", f"{d(a['an'])}-{d(a['ab'])}{a['ab'][:4]} – Absage an Ana bereit", seite)
+            text = f"Hallo Ana\nDie Buchung vom {d(a['an'])}-{dy(a['ab'])} wurde storniert. Die Reinigung am {dy(a['ab'])} entfällt.{gruss}"
+            melden("Storno Pontresina - an Ana senden", text, wa(text))
 
 
 def main():
