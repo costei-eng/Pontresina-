@@ -15,3 +15,8 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Geschützte Gäste-Infos (Telefonnummern, Nachbar, WLAN; JSON {"kontakte":[...],"wlan":[Netz,Passwort]}) stehen nur verschlüsselt in `index.html` (`LOCKED`, AES-GCM, Schlüssel aus dem Gäste-Code). Gäste erhalten den Code mit dem Zugangscode. Ändern: mit `tools/kontakte_entschluesseln.mjs` auslesen, anpassen, mit `tools/kontakte_verschluesseln.mjs` neu verschlüsseln. Code und Klartext nie ins Repo (Code steht in Bertrams OneDrive-Notiz).
 - Bilder liegen in `img/` (Pontresina). `maennedorf/img/` ist Altbestand.
 - Männedorf wird nur noch im Repo `costei-eng/Maennedorf` gepflegt (Seite, Kalender, Secrets).
+
+## Direktbuchung `pontresina/` (seit 08.12.2026 in 4 Sprachen)
+- Deutsch in `pontresina/index.html` + `config.js`, EN/IT/FR in `pontresina/assets/i18n.js` (Schlüssel `t..` = `data-i18n`). Deutsche Änderung → alle drei Sprachen nachführen.
+- `pontresina/assets/app.js` ist identisch mit `Maennedorf/assets/app.js` im Repo Maennedorf – Änderungen in beiden übernehmen.
+- Google: Strukturdaten + og:-Tags im Kopf, `sitemap.xml` im Repo-Hauptordner (in der Search Console einreichen).
