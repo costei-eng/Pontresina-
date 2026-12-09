@@ -15,6 +15,8 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Geschützte Gäste-Infos (Telefonnummern, Nachbar, WLAN; JSON {"kontakte":[...],"wlan":[Netz,Passwort]}) stehen nur verschlüsselt in `index.html` (`LOCKED`, AES-GCM, Schlüssel aus dem Gäste-Code). Gäste erhalten den Code mit dem Zugangscode. Ändern: mit `tools/kontakte_entschluesseln.mjs` auslesen, anpassen, mit `tools/kontakte_verschluesseln.mjs` neu verschlüsseln. Code und Klartext nie ins Repo (Code steht in Bertrams OneDrive-Notiz).
 - Bilder liegen in `img/` (Pontresina). `maennedorf/img/` ist Altbestand.
 - Männedorf wird nur noch im Repo `costei-eng/Maennedorf` gepflegt (Seite, Kalender, Secrets).
+- Gästeseiten Pontresina (`index.html`) und Männedorf (`gaeste/index.html` im Repo Maennedorf) haben denselben Funktionsumfang (Entscheid 09.12.2026): WLAN/Kontakte mit Gäste-Code, Geräte, Einkaufen, Restaurants, Ausflüge mit Filter und Favoriten, Wetter & Fahrplan, Notfall, Abreise. Neue Funktion immer in beiden einbauen.
+- Kontakt- und Feedbackformular: Block `var GF = …` (Web3Forms) ist in beiden Gästeseiten identisch – Änderungen in beiden übernehmen. Mail an Bertram immer Deutsch.
 
 ## Direktbuchung `pontresina/` (seit 08.12.2026 in 4 Sprachen)
 - Deutsch in `pontresina/index.html` + `config.js`, EN/IT/FR in `pontresina/assets/i18n.js` (Schlüssel `t..` = `data-i18n`). Deutsche Änderung → alle drei Sprachen nachführen.

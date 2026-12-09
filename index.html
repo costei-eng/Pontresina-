@@ -65,10 +65,23 @@ button{font:inherit;cursor:pointer}
 ul{margin:6px 0 0;padding-left:20px;color:var(--soft)}li{margin:3px 0}
 .big{font-family:"Josefin Sans",sans-serif;font-size:24px;color:var(--ink)}
 .todo{color:var(--red);font-size:14px;font-weight:600}
-.sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .sos div{background:var(--red);color:#fff;border-radius:16px;padding:14px;text-align:center}
 .sos b{display:block;font:700 38px/1.1 "Josefin Sans",sans-serif}
 .more{margin-top:16px;color:var(--soft)}
+.sos a{display:block;background:var(--red);color:#fff;border-radius:16px;padding:14px;text-align:center;text-decoration:none}
+.gfw{margin-top:14px}
+.gf{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.gf input,.gf select,.gf textarea{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:48px;width:100%;box-sizing:border-box}
+.gf .gf-bot{display:none}
+.gf-send{align-self:flex-start;background:var(--pine);color:#fff;border:0;border-radius:24px;padding:11px 22px;min-height:48px;font:inherit;font-weight:600}
+.gf-send:disabled{opacity:.6}
+.gf-stars{display:flex;gap:4px}
+.gf-star{border:0;background:transparent;font-size:38px;line-height:1;color:var(--soft);padding:4px;min-width:48px;min-height:48px}
+.gf-star.on{color:#d4a017}
+.gf-msg{margin:0;color:var(--soft)}.gf-msg.err{color:var(--red)}
+.gf-done{color:var(--ink);font-weight:600}
+
 .empty{color:var(--soft);padding:20px 0}
 .foot{text-align:center;color:var(--soft);font-size:14px;padding:8px 16px 28px}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sos{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -139,6 +152,90 @@ window.onerror=function(m,u,l,c){var d=document.createElement('div');d.style.css
 <script>
 (function(){
 "use strict";
+/* Gäste-Formulare (Kontakt + Feedback) über Web3Forms. Identischer Block in Pontresina-/index.html und Maennedorf/gaeste/index.html – Änderungen in beiden übernehmen. Mail an Bertram immer auf Deutsch. */
+var GF = (function () {
+  var KEY = "41301d19-b551-4ef5-968a-095491fa10aa";
+  var T = {
+    kT: ["✉️ Nachricht an uns", "✉️ Message to us", "✉️ Messaggio per noi", "✉️ Message pour nous"],
+    kP: ["Frage, Wunsch oder etwas defekt? Schreiben Sie uns – wir melden uns rasch. Im Notfall bitte anrufen.", "A question, a wish or something broken? Write to us – we will reply quickly. In an emergency, please call.", "Una domanda, un desiderio o qualcosa di guasto? Scriveteci – rispondiamo presto. In caso di emergenza, chiamate.", "Une question, un souhait ou quelque chose en panne ? Écrivez-nous – nous répondons vite. En cas d'urgence, appelez."],
+    topic: ["Anliegen", "Topic", "Argomento", "Sujet"],
+    topics: [["Frage", "Etwas defekt oder fehlt", "Wunsch", "Anderes"], ["Question", "Something broken or missing", "Request", "Other"], ["Domanda", "Qualcosa è guasto o manca", "Desiderio", "Altro"], ["Question", "Quelque chose est en panne ou manque", "Souhait", "Autre"]],
+    msg: ["Ihre Nachricht", "Your message", "Il vostro messaggio", "Votre message"],
+    name: ["Name", "Name", "Nome", "Nom"],
+    reach: ["E-Mail oder Telefon (für die Antwort)", "Email or phone (for our reply)", "E-mail o telefono (per la risposta)", "E-mail ou téléphone (pour la réponse)"],
+    send: ["Senden", "Send", "Invia", "Envoyer"],
+    sending: ["Wird gesendet …", "Sending …", "Invio in corso …", "Envoi en cours …"],
+    ok: ["Danke! Ihre Nachricht ist bei uns angekommen.", "Thank you! Your message has reached us.", "Grazie! Il messaggio ci è arrivato.", "Merci ! Votre message nous est parvenu."],
+    fail: ["Senden hat nicht geklappt. Bitte später nochmals versuchen.", "Sending failed. Please try again later.", "Invio non riuscito. Riprovate più tardi.", "L'envoi a échoué. Veuillez réessayer plus tard."],
+    need: ["Bitte Nachricht und Kontakt ausfüllen.", "Please fill in your message and contact.", "Compilate messaggio e contatto.", "Veuillez remplir le message et le contact."],
+    fT: ["⭐ Ihr Feedback", "⭐ Your feedback", "⭐ Il vostro feedback", "⭐ Votre avis"],
+    fP: ["Wie hat es Ihnen gefallen? Sterne antippen genügt – ein Kommentar freut uns zusätzlich.", "How did you like it? Tapping the stars is enough – a comment is a welcome bonus.", "Vi è piaciuto? Basta toccare le stelle – un commento ci fa ancora più piacere.", "Votre séjour vous a plu ? Touchez les étoiles – un commentaire nous fait encore plus plaisir."],
+    fMsg: ["Was war gut, was können wir besser machen? (freiwillig)", "What was good, what could we improve? (optional)", "Cosa vi è piaciuto, cosa possiamo migliorare? (facoltativo)", "Qu'est-ce qui était bien, que pouvons-nous améliorer ? (facultatif)"],
+    fName: ["Name (freiwillig)", "Name (optional)", "Nome (facoltativo)", "Nom (facultatif)"],
+    stars: ["Bitte zuerst Sterne wählen.", "Please choose the stars first.", "Scegliete prima le stelle.", "Choisissez d'abord les étoiles."],
+    fOk: ["Herzlichen Dank für Ihr Feedback!", "Thank you very much for your feedback!", "Grazie mille per il feedback!", "Merci beaucoup pour votre avis !"]
+  };
+  var LG = ["de", "en", "it", "fr"];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function html(kind, l) {
+    var bot = '<input type="checkbox" name="botcheck" class="gf-bot" tabindex="-1" autocomplete="off" aria-hidden="true">';
+    if (kind === "feedback") {
+      var st = ""; for (var i = 1; i <= 5; i++) st += '<button type="button" class="gf-star" data-s="' + i + '" aria-label="' + i + '">☆</button>';
+      return '<div class="c gf-box"><h3>' + T.fT[l] + "</h3><p>" + T.fP[l] + '</p><form class="gf" data-kind="feedback" novalidate>' + bot +
+        '<div class="gf-stars">' + st + '</div><input type="hidden" name="sterne" value="">' +
+        '<textarea name="text" rows="3" placeholder="' + T.fMsg[l] + '" aria-label="' + T.fMsg[l] + '"></textarea>' +
+        '<input name="name" type="text" autocomplete="name" placeholder="' + T.fName[l] + '" aria-label="' + T.fName[l] + '">' +
+        '<button type="submit" class="gf-send">' + T.send[l] + '</button><p class="gf-msg" role="status"></p></form></div>';
+    }
+    var opts = T.topics[l].map(function (t, i) { return '<option value="' + i + '">' + t + "</option>"; }).join("");
+    return '<div class="c gf-box"><h3>' + T.kT[l] + "</h3><p>" + T.kP[l] + '</p><form class="gf" data-kind="kontakt" novalidate>' + bot +
+      '<select name="topic" aria-label="' + T.topic[l] + '">' + opts + "</select>" +
+      '<textarea name="text" rows="4" placeholder="' + T.msg[l] + '" aria-label="' + T.msg[l] + '"></textarea>' +
+      '<input name="name" type="text" autocomplete="name" placeholder="' + T.name[l] + '" aria-label="' + T.name[l] + '">' +
+      '<input name="reach" type="text" autocomplete="email" placeholder="' + T.reach[l] + '" aria-label="' + T.reach[l] + '">' +
+      '<button type="submit" class="gf-send">' + T.send[l] + '</button><p class="gf-msg" role="status"></p></form></div>';
+  }
+  function bind(root, lang, objekt) {
+    var l = Math.max(0, LG.indexOf(lang));
+    Array.prototype.forEach.call(root.querySelectorAll("form.gf"), function (f) {
+      var msg = f.querySelector(".gf-msg"), btn = f.querySelector(".gf-send");
+      var stars = f.querySelectorAll(".gf-star");
+      Array.prototype.forEach.call(stars, function (b) {
+        b.addEventListener("click", function () {
+          var n = +b.getAttribute("data-s"); f.sterne.value = n;
+          Array.prototype.forEach.call(stars, function (x) { var on = +x.getAttribute("data-s") <= n; x.textContent = on ? "★" : "☆"; x.classList.toggle("on", on); });
+        });
+      });
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (f.botcheck.checked) return;
+        var fb = f.getAttribute("data-kind") === "feedback", text = f.text.value.trim(), name = f.name.value.trim();
+        var subject, body, mail = "";
+        if (fb) {
+          if (!f.sterne.value) { msg.textContent = T.stars[l]; msg.className = "gf-msg err"; return; }
+          var n = +f.sterne.value;
+          subject = "Feedback " + objekt + ": " + new Array(n + 1).join("★") + new Array(6 - n).join("☆");
+          body = "Feedback über die Gästeseite\n\nObjekt: " + objekt + "\nSterne: " + n + " von 5\nSprache des Gastes: " + lang.toUpperCase() + "\nName: " + (name || "–") + "\n\nKommentar:\n" + (text || "–");
+        } else {
+          var reach = f.reach.value.trim();
+          if (!text || !reach) { msg.textContent = T.need[l]; msg.className = "gf-msg err"; return; }
+          if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reach)) mail = reach;
+          var topic = T.topics[0][+f.topic.value];
+          subject = "Gast " + objekt + ": " + topic + (lang !== "de" ? " [" + lang.toUpperCase() + "]" : "");
+          body = "Nachricht über die Gästeseite\n\nObjekt: " + objekt + "\nAnliegen: " + topic + "\nSprache des Gastes: " + lang.toUpperCase() + "\nName: " + (name || "–") + "\nKontakt: " + reach + "\n\nNachricht:\n" + text;
+        }
+        btn.disabled = true; msg.textContent = T.sending[l]; msg.className = "gf-msg";
+        var data = { access_key: KEY, subject: subject, from_name: "Gästeseite " + objekt, name: name || "Gast", message: body };
+        if (mail) data.email = mail;
+        fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (!j.success) throw new Error("nok"); f.parentNode.innerHTML = "<h3>" + (fb ? T.fT[l] : T.kT[l]) + '</h3><p class="gf-done">' + esc(fb ? T.fOk[l] : T.ok[l]) + "</p>"; })
+          .catch(function () { msg.textContent = T.fail[l]; msg.className = "gf-msg err"; btn.disabled = false; });
+      });
+    });
+  }
+  return { html: html, bind: bind };
+})();
 const L = ["de","en","it","fr"];
 const LN = {de:"DE",en:"EN",it:"IT",fr:"FR"};
 /* Mehrsprachige Texte: [de, en, it, fr] */
@@ -178,7 +275,7 @@ const TILES = [
   ["einkauf",'<path d="M3 4h2l2 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',["Einkaufen","Shopping","Acquisti","Courses"],["Lebensmittel, Käse, Sport","Groceries, cheese, sports","Alimentari, formaggi, sport","Épicerie, fromage, sport"]],
   ["musik",'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',["TV, Musik & Radio","TV, music & radio","TV, musica & radio","TV, musique & radio"],["Fernseher, Panasonic-Anlage","TV, Panasonic sound system","TV, impianto Panasonic","TV, chaîne Panasonic"]],
   ["wetter",'<circle cx="8" cy="9" r="3"/><path d="M8 2v2M2 9h2M3.8 4.8l1.4 1.4M10 17h9a3 3 0 000-6 5 5 0 00-9 1 3 3 0 000 5z"/>',["Wetter & Bahn","Weather & trains","Meteo & treni","Météo & trains"],["Prognose, Fahrplan","Forecast, timetable","Previsioni, orari","Prévisions, horaires"]],
-  ["notfall",'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',["Notfall & Kontakt","Emergency & contact","Emergenza & contatto","Urgence & contact"],["Nummern, Arzt, Gastgeber","Numbers, doctor, host","Numeri, medico, host","Numéros, médecin, hôte"]],
+  ["notfall",'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',["Notfall & Kontakt","Emergency & contact","Emergenza & contatto","Urgence & contact"],["Nummern, Arzt, Nachricht an uns","Numbers, doctor, message us","Numeri, medico, scriveteci","Numéros, médecin, nous écrire"]],
   ["abreise",'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',["Abreise & Feedback","Departure & feedback","Partenza & feedback","Départ & avis"],["Checkliste, Bewertung","Checklist, review","Checklist, recensione","Check-list, avis"]]
 ];
 const Q = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s);
@@ -261,19 +358,18 @@ const PAGES = {
     [["Rhätische Bahn","Rhaetian Railway","Ferrovia Retica","Chemin de fer rhétique"],["Bernina Express und Albula-Linie.","Bernina Express and Albula line.","Bernina Express e linea dell'Albula.","Bernina Express et ligne de l'Albula."],0,"https://www.rhb.ch"],
     [["Pisten, Loipen, Bahnen","Slopes, trails, lifts","Piste e impianti","Pistes et remontées"],["Aktuelle Öffnungen in der Region.","Current openings in the region.","Aperture attuali nella regione.","Ouvertures actuelles dans la région."],0,"https://www.engadin.ch"]
   ],l),
-  notfall: l => `<div class="sos">${[["144",["Sanität","Ambulance","Ambulanza","Ambulance"]],["117",["Polizei","Police","Polizia","Police"]],["118",["Feuerwehr","Fire","Pompieri","Pompiers"]],["1414",["Rega","Air rescue","Rega","Rega"]]].map(x=>`<div><b>${x[0]}</b>${x[1][l]}</div>`).join("")}</div>` + cards([
+  notfall: l => `<div class="sos">${[["144",["Sanität","Ambulance","Ambulanza","Ambulance"]],["117",["Polizei","Police","Polizia","Police"]],["118",["Feuerwehr","Fire","Pompieri","Pompiers"]],["1414",["Rega","Air rescue","Rega","Rega"]],["140",["Pannenhilfe","Breakdown","Soccorso stradale","Dépannage"]],["145",["Vergiftung","Poisoning","Avvelenamento","Intoxication"]]].map(x=>`<a href="tel:${x[0]}"><b>${x[0]}</b>${x[1][l]}</a>`).join("")}</div>` + cards([
     [["Spital","Hospital","Ospedale","Hôpital"],["Spital Oberengadin, Samedan – ca. 10 Min. mit dem Auto.","Spital Oberengadin, Samedan – about 10 min by car.","Spital Oberengadin, Samedan – circa 10 min in auto.","Spital Oberengadin, Samedan – env. 10 min en voiture."],0,Q("Spital Oberengadin Samedan")],
-    [["Vergiftung","Poisoning","Avvelenamento","Intoxication"],["Tox Info Suisse: 145","Tox Info Suisse: 145","Tox Info Suisse: 145","Tox Info Suisse : 145"]],
-    [["Probleme in der Wohnung?","Problem in the apartment?","Problemi in casa?","Un souci dans le logement ?"],["Heizung, Wasser, Tür: bitte zuerst uns kontaktieren – die Nummern stehen unten nach Eingabe des Gäste-Codes.","Heating, water, door: please contact us first – the numbers appear below once you enter the guest code.","Riscaldamento, acqua, porta: contattateci prima – i numeri compaiono qui sotto dopo aver inserito il codice ospiti.","Chauffage, eau, porte : contactez-nous d\'abord – les numéros apparaissent ci-dessous après saisie du code invité."]]
-  ],l) + `<div class="lock" id="lock"></div>`,
+    [["Probleme in der Wohnung?","Problem in the apartment?","Problemi in casa?","Un souci dans le logement ?"],["Heizung, Wasser, Tür: bitte zuerst uns kontaktieren – Telefonnummern unten nach Eingabe des Gäste-Codes, oder eine Nachricht über das Formular.","Heating, water, door: please contact us first – phone numbers below once you enter the guest code, or send a message with the form.","Riscaldamento, acqua, porta: contattateci prima – numeri qui sotto dopo aver inserito il codice ospiti, oppure un messaggio con il modulo.","Chauffage, eau, porte : contactez-nous d\'abord – numéros ci-dessous après saisie du code invité, ou un message via le formulaire."]]
+  ],l) + `<div class="lock" id="lock"></div><div class="gfw">${GF.html("kontakt",l)}</div>`,
   abreise: l => cards([
     [["Rückgabe bis 10.00 Uhr","Check-out by 10:00","Rilascio entro le 10.00","Départ avant 10 h"],["Wohnung aufgeräumt und besenrein: Boden gekehrt · Geschirr sauber im Schrank · Spülmaschine und Kühlschrank leer, keine Esswaren zurücklassen · Bettwäsche abziehen und mit den Tüchern auf einen Haufen legen · Fenster schliessen. Die Endreinigung machen wir.","Leave the apartment tidy and swept: floor swept · dishes clean in the cupboard · dishwasher and fridge empty, no food left behind · strip the beds and put linen and towels in one pile · close the windows. We do the final cleaning.","Lasciate l'appartamento in ordine e spazzato: pavimento spazzato · stoviglie pulite nell'armadio · lavastoviglie e frigo vuoti, niente cibo · togliere la biancheria e metterla con gli asciugamani in un mucchio · chiudere le finestre. La pulizia finale la facciamo noi.","Laissez le logement rangé et balayé : sol balayé · vaisselle propre dans l'armoire · lave-vaisselle et frigo vides, pas de nourriture · défaire les lits et mettre linge et serviettes en un tas · fermer les fenêtres. Le nettoyage final est fait par nous."]],
     [["Vor dem Gehen","Before you leave","Prima di partire","Avant de partir"],["Geschirr versorgen · Kühlschrank und Cheminée wie vorgefunden · Holz auffüllen · Abfall entsorgen · Fenster und Balkontür schliessen · Licht aus","Put the dishes away · Leave fridge and fireplace as found · Refill firewood · Take out the rubbish · Close windows and balcony door · Lights off","Riporre le stoviglie · Frigo e camino come trovati · Rifornire la legna · Portare via i rifiuti · Chiudere finestre e balcone · Luci spente","Ranger la vaisselle · Frigo et cheminée comme à l'arrivée · Remettre du bois · Sortir les déchets · Fermer fenêtres et balcon · Éteindre"]],
     [["Abschliessen","Locking up","Chiudere a chiave","Fermer à clé"],["Schlüssel im Körbchen in der Wohnung lassen. Schloss innen 2× zu und wieder auf drehen, dann aussen mit der Nuki-App schliessen. Auto aus der Garage holen.","Leave the key in the basket in the apartment. Turn the inside lock twice closed and open again, then lock from outside with the Nuki app. Take your car out of the garage.","Lasciare la chiave nel cestino in casa. Girare la serratura interna 2 volte chiusa e riaperta, poi chiudere da fuori con l'app Nuki. Ritirare l'auto dal garage.","Laisser la clé dans la corbeille de l'appartement. Tourner la serrure intérieure 2× fermée puis rouverte, puis fermer de l'extérieur avec l'app Nuki. Sortir la voiture du garage."]],
     [["Später abreisen?","Later departure?","Partenza più tardi?","Départ plus tard ?"],["Späterer Check-out oder früherer Check-in auf Anfrage – je nach Belegung.","Late check-out or early check-in on request – subject to availability.","Check-out posticipato o check-in anticipato su richiesta, secondo disponibilità.","Départ tardif ou arrivée anticipée sur demande, selon disponibilité."]],
     [["Hat es Ihnen gefallen?","Did you enjoy your stay?","Vi è piaciuto il soggiorno?","Votre séjour vous a plu ?"],["Eine Bewertung auf Ihrer Buchungsplattform hilft uns sehr. Grazcha fich – vielen Dank!","A review on your booking platform helps us a lot. Grazcha fich – thank you!","Una recensione sulla piattaforma di prenotazione ci aiuta molto. Grazcha fich – grazie!","Un avis sur votre plateforme de réservation nous aide beaucoup. Grazcha fich – merci !"]],
-    [["Wünsche & Verbesserungen","Wishes & suggestions","Desideri & suggerimenti","Souhaits & suggestions"],["Etwas gefehlt oder kaputt? Sagen Sie es uns direkt – wir kümmern uns.","Something missing or broken? Tell us directly – we'll take care of it.","Manca qualcosa o è rotto? Ditecelo direttamente.","Quelque chose manque ou est cassé ? Dites-le-nous directement."]]
-  ],l)
+    [["Etwas gefehlt oder kaputt?","Something missing or broken?","Manca qualcosa o è rotto?","Quelque chose manque ou est cassé ?"],["Schreiben Sie uns direkt über «Nachricht an uns» unter Notfall & Kontakt – wir kümmern uns.","Write to us directly via «Message to us» under Emergency & contact – we'll take care of it.","Scriveteci direttamente con «Messaggio per noi» in Emergenza & contatto – ce ne occupiamo noi.","Écrivez-nous directement via «Message pour nous» sous Urgence & contact – nous nous en occupons."]]
+  ],l) + `<div class="gfw">${GF.html("feedback",l)}</div>`
 };
 
 /* Geschützte Kontakte: AES-GCM, Schlüssel aus Gäste-Code (PBKDF2). Klartext nicht im Repo; siehe tools/. */
@@ -354,6 +450,7 @@ function route(scroll) {
     document.getElementById("ptitle").textContent = t[2][li()];
     document.getElementById("pbody").innerHTML = PAGES[h](li());
     if (h === "notfall" || h === "wohnung") lockView();
+    GF.bind(document.getElementById("pbody"), lang, "Chesa Romana Pontresina");
   }
   if (scroll !== false) window.scrollTo(0, 0);
 }
