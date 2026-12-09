@@ -14,6 +14,9 @@ window.SITE_CONFIG = {
 
   // Web3Forms-Schlüssel (web3forms.com). Ist er gesetzt, geht die Anfrage direkt per Web3Forms
   // an Bertram, die Mailadresse bleibt verborgen und kontaktEmail kann leer bleiben.
+  // Impressum (Seite rechtliches.html). Gesetzlich nötig: Name und Postadresse.
+  impressum: { name: "Bertram Henning", strasse: "Glärnischstrasse 123", ort: "8708 Männedorf" },
+
   // Gratis-Storno bei Direktbuchung (Tage vor Anreise), erscheint auf der Danke-Seite
   stornoTage: 30,
 
@@ -30,7 +33,8 @@ window.SITE_CONFIG = {
       "Preise auf Anfrage.",
       "Bestpreis bei Direktbuchung: rund 10 % günstiger als auf Airbnb und Booking.com.",
       "Kurtaxe, Bettwäsche, Handtücher, Energie und Cheminée-Holz inbegriffen.",
-      "Kostenlose Stornierung bis 30 Tage vor Anreise (Direktbuchung, mit Kaution)."
+      "Kostenlose Stornierung bis 30 Tage vor Anreise.",
+      "Direktbuchung: Anzahlung 30 % bei Buchung, Kaution CHF 500 (wird nach der Abreise zurückbezahlt)."
     ],
     minNaechte: 7,   // An- und Abreise in der Regel am Samstag
     maxNaechte: 28

@@ -5,6 +5,8 @@
  */
 window.I18N = {
   en: {
+    tlegal: "<a href=\"https://aava.ch/unterkunft/\">aava.ch</a> · <a href=\"rechtliches.html?lang=en\">Legal notice &amp; privacy</a>",
+    tds: "We only use your details for your enquiry – <a href=\"rechtliches.html?lang=en#datenschutz\">privacy policy</a>.",
     t01: "Pontresina · Upper Engadine · 1800 m",
     t02: "Maisonette with stream view and fireplace",
     t03: "Ski trail 100 m from the house · station opposite · for up to 3 guests",
@@ -52,7 +54,7 @@ window.I18N = {
     t73: "Arrival", t74: "Departure", t75: "Guests", t76: "Name", t77: "E-mail (for our reply)", t78: "Message (optional)", t79: "Send enquiry",
     t80: "Holiday flat Chesa Romana · Pontresina · <a href=\"../\">Guest info</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Garden Studio Männedorf</a>",
     preise: ["Prices on request.", "Best price when booking direct: about 10% less than on Airbnb and Booking.com.",
-      "Tourist tax, bed linen, towels, energy and firewood included.", "Free cancellation up to 30 days before arrival (direct booking, with deposit)."],
+      "Tourist tax, bed linen, towels, energy and firewood included.", "Free cancellation up to 30 days before arrival.", "Direct booking: 30% deposit on booking, security deposit CHF 500 (refunded after departure)."],
     fotos: {
       "11_balkon_liegestuhl.webp": "Deckchair on the south balcony", "16_kaffee_balkon.webp": "Morning coffee on the balcony",
       "10_wohnraum.webp": "Living room with window front to the balcony",
@@ -69,6 +71,8 @@ window.I18N = {
     }
   },
   it: {
+    tlegal: "<a href=\"https://aava.ch/unterkunft/\">aava.ch</a> · <a href=\"rechtliches.html?lang=it\">Note legali e privacy</a>",
+    tds: "Usiamo i vostri dati solo per la richiesta – <a href=\"rechtliches.html?lang=it#datenschutz\">informativa privacy</a>.",
     t01: "Pontresina · Alta Engadina · 1800 m",
     t02: "Maisonette con vista sul ruscello e caminetto",
     t03: "Pista di fondo a 100 m · stazione di fronte · per un massimo di 3 ospiti",
@@ -116,7 +120,7 @@ window.I18N = {
     t73: "Arrivo", t74: "Partenza", t75: "Ospiti", t76: "Nome", t77: "E-mail (per la nostra risposta)", t78: "Messaggio (facoltativo)", t79: "Invia richiesta",
     t80: "Appartamento Chesa Romana · Pontresina · <a href=\"../\">Info ospiti</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Studio in giardino Männedorf</a>",
     preise: ["Prezzi su richiesta.", "Miglior prezzo prenotando direttamente: circa il 10% in meno rispetto ad Airbnb e Booking.com.",
-      "Tassa di soggiorno, biancheria, asciugamani, energia e legna per il caminetto inclusi.", "Cancellazione gratuita fino a 30 giorni prima dell'arrivo (prenotazione diretta, con cauzione)."],
+      "Tassa di soggiorno, biancheria, asciugamani, energia e legna per il caminetto inclusi.", "Cancellazione gratuita fino a 30 giorni prima dell'arrivo.", "Prenotazione diretta: acconto del 30% alla prenotazione, cauzione CHF 500 (rimborsata dopo la partenza)."],
     fotos: {
       "11_balkon_liegestuhl.webp": "Sdraio sul balcone a sud", "16_kaffee_balkon.webp": "Caffè del mattino sul balcone",
       "10_wohnraum.webp": "Soggiorno con vetrata verso il balcone",
@@ -133,6 +137,8 @@ window.I18N = {
     }
   },
   fr: {
+    tlegal: "<a href=\"https://aava.ch/unterkunft/\">aava.ch</a> · <a href=\"rechtliches.html?lang=fr\">Mentions légales &amp; confidentialité</a>",
+    tds: "Vos données servent uniquement à votre demande – <a href=\"rechtliches.html?lang=fr#datenschutz\">protection des données</a>.",
     t01: "Pontresina · Haute-Engadine · 1800 m",
     t02: "Duplex avec vue sur le ruisseau et cheminée",
     t03: "Piste de fond à 100 m · gare en face · jusqu'à 3 personnes",
@@ -180,7 +186,7 @@ window.I18N = {
     t73: "Arrivée", t74: "Départ", t75: "Personnes", t76: "Nom", t77: "E-mail (pour notre réponse)", t78: "Message (facultatif)", t79: "Envoyer une demande",
     t80: "Appartement Chesa Romana · Pontresina · <a href=\"../\">Infos hôtes</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Studio de jardin Männedorf</a>",
     preise: ["Prix sur demande.", "Meilleur prix en réservation directe : environ 10 % de moins que sur Airbnb et Booking.com.",
-      "Taxe de séjour, linge de lit et de bain, énergie et bois de cheminée inclus.", "Annulation gratuite jusqu'à 30 jours avant l'arrivée (réservation directe, avec caution)."],
+      "Taxe de séjour, linge de lit et de bain, énergie et bois de cheminée inclus.", "Annulation gratuite jusqu'à 30 jours avant l'arrivée.", "Réservation directe : acompte de 30 % à la réservation, caution de CHF 500 (remboursée après le départ)."],
     fotos: {
       "11_balkon_liegestuhl.webp": "Chaise longue sur le balcon sud", "16_kaffee_balkon.webp": "Café du matin sur le balcon",
       "10_wohnraum.webp": "Salon avec baie vitrée sur le balcon",
