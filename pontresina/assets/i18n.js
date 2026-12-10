@@ -52,7 +52,7 @@ window.I18N = {
     t70: "The availability calendar is being connected. Until then it shows all days as free; please enquire about your dates.",
     t71: "Enquiry", t72: "Arrival and departure usually on Saturday, minimum 7 nights.",
     t73: "Arrival", t74: "Departure", t75: "Guests", t76: "Name", t77: "E-mail (for our reply)", t78: "Message (optional)", t79: "Send enquiry",
-    t80: "Holiday flat Chesa Romana · Pontresina · <a href=\"../\">Guest info</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Garden Studio Männedorf</a>",
+    t80: "Holiday flat Chesa Romana · Pontresina · <a href=\"../\">Guest info</a> · <a href=\"https://maennedorf.aava.ch/\">Garden Studio Männedorf</a>",
     preise: ["Prices on request.", "Best price when booking direct: about 10% less than on Airbnb and Booking.com.",
       "Tourist tax, bed linen, towels, energy and firewood included.", "Free cancellation up to 30 days before arrival.", "Direct booking: 30% deposit on booking, security deposit CHF 500 (refunded after departure)."],
     fotos: {
@@ -118,7 +118,7 @@ window.I18N = {
     t70: "Il calendario delle disponibilità è in fase di collegamento. Fino ad allora mostra tutti i giorni come liberi; richiedete le vostre date.",
     t71: "Richiesta", t72: "Arrivo e partenza di regola il sabato, minimo 7 notti.",
     t73: "Arrivo", t74: "Partenza", t75: "Ospiti", t76: "Nome", t77: "E-mail (per la nostra risposta)", t78: "Messaggio (facoltativo)", t79: "Invia richiesta",
-    t80: "Appartamento Chesa Romana · Pontresina · <a href=\"../\">Info ospiti</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Studio in giardino Männedorf</a>",
+    t80: "Appartamento Chesa Romana · Pontresina · <a href=\"../\">Info ospiti</a> · <a href=\"https://maennedorf.aava.ch/\">Studio in giardino Männedorf</a>",
     preise: ["Prezzi su richiesta.", "Miglior prezzo prenotando direttamente: circa il 10% in meno rispetto ad Airbnb e Booking.com.",
       "Tassa di soggiorno, biancheria, asciugamani, energia e legna per il caminetto inclusi.", "Cancellazione gratuita fino a 30 giorni prima dell'arrivo.", "Prenotazione diretta: acconto del 30% alla prenotazione, cauzione CHF 500 (rimborsata dopo la partenza)."],
     fotos: {
@@ -184,7 +184,7 @@ window.I18N = {
     t70: "Le calendrier des disponibilités est en cours de connexion. D'ici là, tous les jours apparaissent libres ; merci de demander vos dates.",
     t71: "Demande", t72: "Arrivée et départ en général le samedi, minimum 7 nuits.",
     t73: "Arrivée", t74: "Départ", t75: "Personnes", t76: "Nom", t77: "E-mail (pour notre réponse)", t78: "Message (facultatif)", t79: "Envoyer une demande",
-    t80: "Appartement Chesa Romana · Pontresina · <a href=\"../\">Infos hôtes</a> · <a href=\"https://costei-eng.github.io/Maennedorf/\">Studio de jardin Männedorf</a>",
+    t80: "Appartement Chesa Romana · Pontresina · <a href=\"../\">Infos hôtes</a> · <a href=\"https://maennedorf.aava.ch/\">Studio de jardin Männedorf</a>",
     preise: ["Prix sur demande.", "Meilleur prix en réservation directe : environ 10 % de moins que sur Airbnb et Booking.com.",
       "Taxe de séjour, linge de lit et de bain, énergie et bois de cheminée inclus.", "Annulation gratuite jusqu'à 30 jours avant l'arrivée.", "Réservation directe : acompte de 30 % à la réservation, caution de CHF 500 (remboursée après le départ)."],
     fotos: {

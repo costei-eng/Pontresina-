@@ -12,5 +12,5 @@ jobs:
         run: |
           curl -s -o /dev/null -w "%{http_code}\n" \
             -H "Title: Test Pontresina" -H "Tags: broom" \
-            -H "Click: https://costei-eng.github.io/Pontresina-/pontresina/reinigung.html" \
+            -H "Click: https://pontresina.aava.ch/pontresina/reinigung.html" \
             -d "Push funktioniert. Antippen öffnet die Reinigungsseite." "https://ntfy.sh/$NTFY_TOPIC"

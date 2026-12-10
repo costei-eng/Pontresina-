@@ -4,8 +4,8 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 
 | Seite | Datei | Live |
 |---|---|---|
-| Chesa Romana Pontresina | `index.html` | https://costei-eng.github.io/Pontresina-/ |
-| Weiterleitung Männedorf | `maennedorf/index.html`, `Maennedorf/index.html` | leiten auf https://costei-eng.github.io/Maennedorf/ weiter (eigenes Repo `costei-eng/Maennedorf`, Entscheid 29.11.2026) – nicht löschen, alte Links zeigen darauf |
+| Chesa Romana Pontresina | `index.html` | https://pontresina.aava.ch/ |
+| Weiterleitung Männedorf | `maennedorf/index.html`, `Maennedorf/index.html` | leiten auf https://maennedorf.aava.ch/ weiter (eigenes Repo `costei-eng/Maennedorf`, Entscheid 29.11.2026) – nicht löschen, alte Links zeigen darauf |
 
 ## Regeln
 - Veröffentlicht wird aus Branch `main` (Ordner `/`). Änderungen sind erst live, wenn sie in `main` sind; danach 1–2 Minuten warten und die Live-Seite prüfen.
