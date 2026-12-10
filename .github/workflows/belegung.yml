@@ -21,6 +21,7 @@ jobs:
           ICAL_PONTRESINA_AIRBNB: ${{ secrets.ICAL_PONTRESINA_AIRBNB }}
           ICAL_PONTRESINA_BOOKING: ${{ secrets.ICAL_PONTRESINA_BOOKING }}
           ICAL_PONTRESINA_INTERHOME: ${{ secrets.ICAL_PONTRESINA_INTERHOME }}
+          ICAL_PONTRESINA_VRBO: ${{ secrets.ICAL_PONTRESINA_VRBO }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python .github/scripts/belegung.py
       - name: Speichern, falls geändert

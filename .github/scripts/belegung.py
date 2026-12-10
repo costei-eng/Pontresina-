@@ -1,4 +1,4 @@
-"""Holt die iCal-Kalender (Airbnb, Booking) und schreibt nur die belegten Tage als JSON.
+"""Holt die iCal-Kalender (Airbnb, Booking, Interhome, Vrbo) und schreibt nur die belegten Tage als JSON.
 
 Männedorf hat eigenes Repo (costei-eng/Maennedorf) mit eigenem Kalender.
 Die Links stehen als GitHub-Secrets (z. B. ICAL_PONTRESINA_AIRBNB) und erscheinen nie im Repo.
@@ -13,7 +13,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 OBJEKTE = {
-    "pontresina": ["ICAL_PONTRESINA_AIRBNB", "ICAL_PONTRESINA_BOOKING", "ICAL_PONTRESINA_INTERHOME"],
+    "pontresina": ["ICAL_PONTRESINA_AIRBNB", "ICAL_PONTRESINA_BOOKING", "ICAL_PONTRESINA_INTERHOME", "ICAL_PONTRESINA_VRBO"],
 }
 TAGE_VORAUS = 400
 
