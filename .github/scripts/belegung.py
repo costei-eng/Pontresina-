@@ -64,19 +64,36 @@ def belegte_tage(ics):
     return tage
 
 
-def zusammenfassen(roh, heute):
-    """Überlappende Einträge (gleiche Buchung auf mehreren Plattformen) zu einem Aufenthalt.
-    Direkt anschliessende Buchungen bleiben getrennt (eigene Reinigung)."""
-    roh = [(s, e) for s, e in roh
-           if e > heute and (e - s).days <= 60 and (s - heute).days < 330
-           and not (s <= heute and (e - s).days <= 1)]
-    out = []
-    for s, e in sorted(roh):
-        if out and s < out[-1][1]:
-            out[-1][1] = max(out[-1][1], e)
-        else:
-            out.append([s, e])
-    return out
+def zusammenfassen(quellen, heute):
+    """Aufenthalte aus allen Kalendern, ohne Doppelte.
+    quellen = Liste je Kalender in Rangfolge (Airbnb, Booking, Interhome, Vrbo). Ein Eintrag aus einem
+    späteren Kalender zählt nur für Nächte, die noch kein früherer Kalender abdeckt (importierte
+    Sperren decken oft mehrere Buchungen am Stück ab und dürfen sie nicht zusammenhängen).
+    Reststücke von höchstens 2 Nächten direkt an einem Aufenthalt sind Puffer-Sperren und entfallen."""
+    def gueltig(s, e):
+        return (e > heute and (e - s).days <= 60 and (s - heute).days < 330
+                and not (s <= heute and (e - s).days <= 1))
+    fertig = []
+    for roh in quellen:
+        for s, e in sorted((s, e) for s, e in roh if gueltig(s, e)):
+            stuecke = [(s, e)]
+            for a, b in fertig:
+                neu = []
+                for x, y in stuecke:
+                    if y <= a or x >= b:
+                        neu.append((x, y))
+                        continue
+                    if x < a:
+                        neu.append((x, a))
+                    if y > b:
+                        neu.append((b, y))
+                stuecke = neu
+            for x, y in stuecke:
+                angrenzend = any(x == b or y == a for a, b in fertig)
+                if angrenzend and (y - x).days <= 2:
+                    continue
+                fertig.append((x, y))
+    return [[s, e] for s, e in sorted(fertig)]
 
 
 def melden(titel, text, klick):
@@ -92,7 +109,7 @@ def melden(titel, text, klick):
         print(f"Push nicht gesendet ({type(e).__name__})")
 
 
-def reinigung(ordner, roh, heute):
+def reinigung(ordner, quellen, heute):
     """Schreibt <ordner>/aufenthalte.json für die Seite reinigung.html und meldet neue/stornierte
     Aufenthalte per Push (ntfy). Keine Namen, nur Daten."""
     pfad = os.path.join(ordner, "aufenthalte.json")
@@ -104,7 +121,7 @@ def reinigung(ordner, roh, heute):
     jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alte = {(a["an"], a["ab"]): a for a in (alt or {}).get("aufenthalte", [])}
     neu = []
-    for s, e in zusammenfassen(roh, heute):
+    for s, e in zusammenfassen(quellen, heute):
         k = (s.isoformat(), e.isoformat())
         neu.append({"an": k[0], "ab": k[1], "neu_seit": alte[k]["neu_seit"] if k in alte else (jetzt if alt else None)})
     neue_keys = {(a["an"], a["ab"]) for a in neu}
@@ -126,14 +143,19 @@ def reinigung(ordner, roh, heute):
     dy = lambda x: date.fromisoformat(x).strftime("%d.%m.%Y")
     wa = lambda t: "https://wa.me/?text=" + urllib.parse.quote(t)
     gruss = "\nLiebe Grüsse\nBertram"
-    for a in neu:
-        if (a["an"], a["ab"]) not in alte:
-            text = f"Hallo Ana\nWir haben eine Buchung vom {d(a['an'])}-{dy(a['ab'])}\nBitte um Reinigung am {dy(a['ab'])}{gruss}"
-            melden("Neue Buchung Pontresina - an Ana senden", text, wa(text))
-    for a in storniert:
-        if (a["an"], a["ab"]) in alte:
-            text = f"Hallo Ana\nDie Buchung vom {d(a['an'])}-{dy(a['ab'])} wurde storniert. Die Reinigung am {dy(a['ab'])} entfällt.{gruss}"
-            melden("Storno Pontresina - an Ana senden", text, wa(text))
+    neue = [a for a in neu if (a["an"], a["ab"]) not in alte]
+    stornos = [a for a in storniert if (a["an"], a["ab"]) in alte]
+    if len(neue) + len(stornos) > 2:  # sieht nach Kalender-Umstellung aus, nicht nach echten Buchungen
+        zeilen = [f"neu {d(a['an'])}-{dy(a['ab'])}" for a in neue] + [f"weg {d(a['an'])}-{dy(a['ab'])}" for a in stornos]
+        melden("Pontresina: viele Kalenderänderungen - NICHT an Ana senden, bitte prüfen",
+               "\n".join(zeilen), "https://pontresina.aava.ch/pontresina/reinigung.html")
+        return
+    for a in neue:
+        text = f"Hallo Ana\nWir haben eine Buchung vom {d(a['an'])}-{dy(a['ab'])}\nBitte um Reinigung am {dy(a['ab'])}{gruss}"
+        melden("Neue Buchung Pontresina - an Ana senden", text, wa(text))
+    for a in stornos:
+        text = f"Hallo Ana\nDie Buchung vom {d(a['an'])}-{dy(a['ab'])} wurde storniert. Die Reinigung am {dy(a['ab'])} entfällt.{gruss}"
+        melden("Storno Pontresina - an Ana senden", text, wa(text))
 
 
 def main():
@@ -146,17 +168,17 @@ def main():
         if not urls:
             print(f"{ordner}: kein Kalender-Link hinterlegt, übersprungen")
             continue
-        tage, roh = set(), []
+        tage, quellen = set(), []
         for u in urls:
             try:
                 ics = lade(u)
                 tage |= belegte_tage(ics)
-                roh += aufenthalte(ics)
+                quellen.append(aufenthalte(ics))
             except Exception as e:  # Link nie ausgeben
                 fehler += 1
                 print(f"{ordner}: ein Kalender konnte nicht geladen werden ({type(e).__name__})")
         if not fehler:  # nur mit vollständigen Daten, sonst falsche «Stornos»
-            reinigung(ordner, roh, heute)
+            reinigung(ordner, quellen, heute)
         liste = sorted(t.isoformat() for t in tage if heute <= t <= grenze)
         os.makedirs(ordner, exist_ok=True)
         pfad = os.path.join(ordner, "belegung.json")
