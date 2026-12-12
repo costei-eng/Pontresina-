@@ -20,7 +20,7 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Kontakt- und Feedbackformular: Block `var GF = …` (Web3Forms) ist in beiden Gästeseiten identisch – Änderungen in beiden übernehmen. Mail an Bertram immer Deutsch.
 
 ## Welcher Link für wen (Entscheid 12.12.2026) – Airbnb-Regeln nie verletzen
-- Interessenten, Freunde, Bekannte, Anfragen per Mail/Website (noch nicht gebucht): https://pontresina.aava.ch/mieten (leitet auf `/pontresina/#anfrage`, Anfrageformular zuoberst).
+- Interessenten, Freunde, Bekannte, Anfragen per Mail/Website (noch nicht gebucht): https://pontresina.aava.ch/mieten (leitet auf `/pontresina/#anfrage`, Formular am Seitenende).
 - Plattformgäste (Airbnb, Booking, Vrbo, Interhome) und iPad: nur https://pontresina.aava.ch/ – nie `/mieten`, `/pontresina/`, `/direkt` oder `?direkt`, auch nicht per Mail/Nachricht.
 - Direktbucher während des Aufenthalts: https://pontresina.aava.ch/direkt (leitet auf `/?direkt`). Weitergegebene Links immer ohne «?»: Sprache wählt die Seite selbst nach Handy-Sprache.
 - Online-Check-in (Nuki-Mail/WhatsApp): `/checkin` (Plattformgäste), `/checkin-airbnb` (Airbnb, ohne Telefon/Mail-Abfrage), `/checkin-direkt` (Direktbucher). Das Nuki-Programm wählt den Link nach `quelle` in buchungen_manuell.csv.
