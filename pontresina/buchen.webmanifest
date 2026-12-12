@@ -1,0 +1,25 @@
+{
+ "name": "Chesa Romana Pontresina",
+ "short_name": "Chesa Romana",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "lang": "de",
+ "background_color": "#f6f3ee",
+ "theme_color": "#2c5446",
+ "icons": [
+  {
+   "src": "../icons/buchen-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "../icons/buchen-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
