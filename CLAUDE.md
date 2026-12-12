@@ -30,3 +30,4 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Deutsch in `pontresina/index.html` + `config.js`, EN/IT/FR in `pontresina/assets/i18n.js` (Schlüssel `t..` = `data-i18n`). Deutsche Änderung → alle drei Sprachen nachführen.
 - `pontresina/assets/app.js` ist identisch mit `Maennedorf/assets/app.js` im Repo Maennedorf – Änderungen in beiden übernehmen.
 - Google: Strukturdaten + og:-Tags im Kopf, `sitemap.xml` im Repo-Hauptordner (in der Search Console einreichen).
+- Layout (12.12.2026): Menü `#topnav` im Titelbild, Steuerung per kleinem Script am Ende von index.html (nicht in app.js); Rechner ab 900 px breit (max. 1180 px) und zweispaltig (Titel links). Formular am Seitenende, kein fixer Anfrage-Knopf (zu aufdringlich). Gleich in Pontresina und Männedorf halten.
