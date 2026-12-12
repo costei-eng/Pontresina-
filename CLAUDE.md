@@ -19,6 +19,12 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Plattform-Modus (Entscheid 09.12.2026): Standard-Link = Plattformgäste (Airbnb, Booking, Vrbo, Interhome, auch iPad in der Wohnung) – ohne «Wiederkommen»/10 %-Direktbuchung, ohne Feedbackformular (Airbnb-Regel gegen Abwerben und externe Bewertungen). Direktbucher erhalten den Link mit `?direkt`. Gesteuert über `var DIREKT` in beiden Gästeseiten; Direktbuchungs-Hinweise immer an DIREKT koppeln.
 - Kontakt- und Feedbackformular: Block `var GF = …` (Web3Forms) ist in beiden Gästeseiten identisch – Änderungen in beiden übernehmen. Mail an Bertram immer Deutsch.
 
+## Welcher Link für wen (Entscheid 12.12.2026) – Airbnb-Regeln nie verletzen
+- Interessenten, Freunde, Bekannte, Anfragen per Mail/Website (noch nicht gebucht): https://pontresina.aava.ch/mieten (leitet auf `/pontresina/#anfrage`, Anfrageformular zuoberst).
+- Plattformgäste (Airbnb, Booking, Vrbo, Interhome) und iPad: nur https://pontresina.aava.ch/ – nie `/mieten`, `/pontresina/` oder `?direkt`, auch nicht per Mail/Nachricht.
+- Direktbucher während des Aufenthalts: https://pontresina.aava.ch/?direkt
+- In Airbnb-/Plattform-Inseraten und -Nachrichten nie Links auf die eigene Website.
+
 ## Direktbuchung `pontresina/` (seit 08.12.2026 in 4 Sprachen)
 - Deutsch in `pontresina/index.html` + `config.js`, EN/IT/FR in `pontresina/assets/i18n.js` (Schlüssel `t..` = `data-i18n`). Deutsche Änderung → alle drei Sprachen nachführen.
 - `pontresina/assets/app.js` ist identisch mit `Maennedorf/assets/app.js` im Repo Maennedorf – Änderungen in beiden übernehmen.
