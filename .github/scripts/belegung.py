@@ -122,6 +122,12 @@ def reinigung(ordner, quellen, heute):
     alte = {(a["an"], a["ab"]): a for a in (alt or {}).get("aufenthalte", [])}
     neu = []
     for s, e in zusammenfassen(quellen, heute):
+        # Laufender Aufenthalt: Portale kürzen den Beginn täglich (vergangene Nächte fallen weg).
+        # Gleiche Abreise und früherer Beginn bekannt -> ursprüngliches Anreisedatum behalten, keine Meldung.
+        if s <= heute:
+            frueher = [an for an, ab in alte if ab == e.isoformat() and an < s.isoformat()]
+            if frueher:
+                s = date.fromisoformat(min(frueher))
         k = (s.isoformat(), e.isoformat())
         neu.append({"an": k[0], "ab": k[1], "neu_seit": alte[k]["neu_seit"] if k in alte else (jetzt if alt else None)})
     neue_keys = {(a["an"], a["ab"]) for a in neu}
