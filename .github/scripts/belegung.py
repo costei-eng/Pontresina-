@@ -89,6 +89,8 @@ def zusammenfassen(quellen, heute):
                         neu.append((b, y))
                 stuecke = neu
             for x, y in stuecke:
+                if y <= heute:  # Reststück liegt ganz in der Vergangenheit (Sammelsperre über beendete Aufenthalte)
+                    continue
                 angrenzend = any(x == b or y == a for a, b in fertig)
                 if angrenzend and (y - x).days <= 2:
                     continue
@@ -149,7 +151,8 @@ def reinigung(ordner, quellen, heute):
     dy = lambda x: date.fromisoformat(x).strftime("%d.%m.%Y")
     wa = lambda t: "https://wa.me/?text=" + urllib.parse.quote(t)
     gruss = "\nLiebe Grüsse\nBertram"
-    neue = [a for a in neu if (a["an"], a["ab"]) not in alte]
+    # Beginn in der Vergangenheit = nie eine neue Buchung, nur Rest einer Kalendersperre -> keine Meldung
+    neue = [a for a in neu if (a["an"], a["ab"]) not in alte and a["an"] >= heute.isoformat()]
     stornos = [a for a in storniert if (a["an"], a["ab"]) in alte]
     if len(neue) + len(stornos) > 2:  # sieht nach Kalender-Umstellung aus, nicht nach echten Buchungen
         zeilen = [f"neu {d(a['an'])}-{dy(a['ab'])}" for a in neue] + [f"weg {d(a['an'])}-{dy(a['ab'])}" for a in stornos]
