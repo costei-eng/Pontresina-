@@ -83,6 +83,14 @@ section:last-child { border-bottom: 0; }
 
 .prices { list-style: none; padding: 0; margin: 0 0 16px; }
 .prices li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--c-line); position: relative; }
+#week-prices { margin: 0 0 20px; }
+#week-prices table { width: 100%; border-collapse: collapse; }
+#week-prices th, #week-prices td { padding: 10px 6px; border-bottom: 1px solid var(--c-line); text-align: right; white-space: nowrap; }
+#week-prices th { font-weight: 500; font-size: .85rem; color: var(--c-muted); }
+#week-prices th:first-child, #week-prices td:first-child { text-align: left; padding-left: 0; }
+#week-prices button { background: none; border: 0; padding: 0; font: inherit; color: var(--c-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#week-prices .mehr { display: block; margin: 14px 0; }
+#week-prices .note { margin-top: 10px; }
 .prices li::before { content: "—"; position: absolute; left: 0; color: var(--c-sand); }
 
 .legend { display: flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--c-muted); margin-bottom: 8px; }

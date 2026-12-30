@@ -37,4 +37,5 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 ## KI-Assistenten (Entscheid 30.12.2026)
 - `tools/ki_dateien.py` (gleich in beiden Repos) schreibt aus `tools/ki_fakten.json` und `belegung.json` die Dateien `llms.txt`, `mieten/index.html` und den Text zwischen den Marken `KI-FREI`/`KI-PREIS` der Startseite. Läuft im Workflow «Belegung aktualisieren». Diese Stellen nie von Hand ändern.
 - Ändern sich Fakten oder Preishinweise (`config.js`), auch `tools/ki_fakten.json` nachführen und das Skript laufen lassen.
+- Direktpreise (Entscheid 30.12.2026, ersetzt «auf Anfrage»): einzige Quelle `tools/preise.json` (Airbnb-Nachtpreise). `ki_dateien.py` rechnet je freie Woche (Nächte + Endreinigung + 3. Gast) minus 10 % und schreibt `pontresina/preise.json`, llms.txt und Texte. Bei jeder Preisänderung auf Airbnb `tools/preise.json` nachführen. Männedorf bleibt «auf Anfrage».
 - Anfrage-Link mit Reisedaten: `?von=JJJJ-MM-TT&bis=JJJJ-MM-TT&gaeste=N` füllt nur das Formular, gesendet wird vom Gast. Nur für KI-Assistenten; Bertram gibt weiterhin `/mieten` ohne «?» weiter. Nie an Plattformgäste.

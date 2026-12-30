@@ -16,8 +16,8 @@ Buchungsseite: https://pontresina.aava.ch/pontresina/
 - Haustiere: nicht erlaubt
 - Rauchen: nur auf dem Balkon
 - Kinder: willkommen, keine Babyausstattung, Treppe nicht kindersicher
-- Preis: auf Anfrage, bei Direktbuchung rund 10 % günstiger als auf Airbnb und Booking.com
-- Inbegriffen: Kurtaxe, Bettwäsche, Handtücher, Energie, Cheminée-Holz
+- Preis: je Woche siehe Liste der freien Wochen (alles inbegriffen), bei Direktbuchung rund 10 % günstiger als der reguläre Preis auf Airbnb und Booking.com
+- Inbegriffen: Endreinigung, Kurtaxe, Bettwäsche, Handtücher, Energie, Cheminée-Holz
 - Stornierung: kostenlos bis 30 Tage vor Anreise
 - Zahlung: Anzahlung 30 %, Kaution CHF 500 (wird nach der Abreise zurückbezahlt)
 - Sprachen der Gastgeber: Deutsch, Englisch, Italienisch
@@ -26,44 +26,46 @@ Buchungsseite: https://pontresina.aava.ch/pontresina/
 
 Letzte Kalenderänderung: 2026-12-30. Verbindlich ist erst unsere Bestätigung.
 
-- 2027-01-09 – 2027-01-16
-- 2027-01-16 – 2027-01-23
-- 2027-01-23 – 2027-01-30
-- 2027-02-06 – 2027-02-13
-- 2027-03-06 – 2027-03-13
-- 2027-03-13 – 2027-03-20
-- 2027-03-20 – 2027-03-27
-- 2027-03-27 – 2027-04-03
-- 2027-04-03 – 2027-04-10
-- 2027-04-10 – 2027-04-17
-- 2027-04-17 – 2027-04-24
-- 2027-04-24 – 2027-05-01
-- 2027-05-01 – 2027-05-08
-- 2027-05-08 – 2027-05-15
-- 2027-05-15 – 2027-05-22
-- 2027-05-22 – 2027-05-29
-- 2027-05-29 – 2027-06-05
-- 2027-06-05 – 2027-06-12
-- 2027-06-12 – 2027-06-19
-- 2027-06-19 – 2027-06-26
-- 2027-06-26 – 2027-07-03
-- 2027-08-28 – 2027-09-04
-- 2027-09-04 – 2027-09-11
-- 2027-09-11 – 2027-09-18
-- 2027-09-18 – 2027-09-25
-- 2027-09-25 – 2027-10-02
-- 2027-10-02 – 2027-10-09
-- 2027-10-09 – 2027-10-16
-- 2027-10-16 – 2027-10-23
-- 2027-10-23 – 2027-10-30
-- 2027-10-30 – 2027-11-06
-- 2027-11-06 – 2027-11-13
-- 2027-11-13 – 2027-11-20
+Preis je Woche bei Direktbuchung, alles inbegriffen (Endreinigung, Kurtaxe, Bettwäsche). Direct booking price per week, all included; Gäste = guests.
+
+- 2027-01-09 – 2027-01-16: CHF 1'960 (1–2 Gäste), CHF 2'510 (3 Gäste)
+- 2027-01-16 – 2027-01-23: CHF 1'770 (1–2 Gäste), CHF 2'320 (3 Gäste)
+- 2027-01-23 – 2027-01-30: CHF 2'210 (1–2 Gäste), CHF 2'760 (3 Gäste)
+- 2027-02-06 – 2027-02-13: CHF 3'410 (1–2 Gäste), CHF 3'955 (3 Gäste)
+- 2027-03-06 – 2027-03-13: CHF 2'275 (1–2 Gäste), CHF 2'825 (3 Gäste)
+- 2027-03-13 – 2027-03-20: CHF 1'980 (1–2 Gäste), CHF 2'525 (3 Gäste)
+- 2027-03-20 – 2027-03-27: CHF 1'930 (1–2 Gäste), CHF 2'475 (3 Gäste)
+- 2027-03-27 – 2027-04-03: CHF 1'930 (1–2 Gäste), CHF 2'475 (3 Gäste)
+- 2027-04-03 – 2027-04-10: CHF 1'865 (1–2 Gäste), CHF 2'415 (3 Gäste)
+- 2027-04-10 – 2027-04-17: CHF 1'865 (1–2 Gäste), CHF 2'415 (3 Gäste)
+- 2027-04-17 – 2027-04-24: CHF 1'865 (1–2 Gäste), CHF 2'415 (3 Gäste)
+- 2027-04-24 – 2027-05-01: CHF 1'620 (1–2 Gäste), CHF 2'165 (3 Gäste)
+- 2027-05-01 – 2027-05-08: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-05-08 – 2027-05-15: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-05-15 – 2027-05-22: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-05-22 – 2027-05-29: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-05-29 – 2027-06-05: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-06-05 – 2027-06-12: CHF 1'700 (1–2 Gäste), CHF 2'245 (3 Gäste)
+- 2027-06-12 – 2027-06-19: CHF 1'770 (1–2 Gäste), CHF 2'320 (3 Gäste)
+- 2027-06-19 – 2027-06-26: CHF 1'770 (1–2 Gäste), CHF 2'320 (3 Gäste)
+- 2027-06-26 – 2027-07-03: CHF 1'930 (1–2 Gäste), CHF 2'475 (3 Gäste)
+- 2027-08-28 – 2027-09-04: CHF 1'990 (1–2 Gäste), CHF 2'540 (3 Gäste)
+- 2027-09-04 – 2027-09-11: CHF 1'990 (1–2 Gäste), CHF 2'540 (3 Gäste)
+- 2027-09-11 – 2027-09-18: CHF 1'990 (1–2 Gäste), CHF 2'540 (3 Gäste)
+- 2027-09-18 – 2027-09-25: CHF 1'700 (1–2 Gäste), CHF 2'245 (3 Gäste)
+- 2027-09-25 – 2027-10-02: CHF 1'580 (1–2 Gäste), CHF 2'130 (3 Gäste)
+- 2027-10-02 – 2027-10-09: CHF 1'650 (1–2 Gäste), CHF 2'195 (3 Gäste)
+- 2027-10-09 – 2027-10-16: CHF 1'675 (1–2 Gäste), CHF 2'225 (3 Gäste)
+- 2027-10-16 – 2027-10-23: CHF 1'675 (1–2 Gäste), CHF 2'225 (3 Gäste)
+- 2027-10-23 – 2027-10-30: CHF 1'520 (1–2 Gäste), CHF 2'065 (3 Gäste)
+- 2027-10-30 – 2027-11-06: CHF 1'455 (1–2 Gäste), CHF 2'005 (3 Gäste)
+- 2027-11-06 – 2027-11-13: CHF 1'455 (1–2 Gäste), CHF 2'005 (3 Gäste)
+- 2027-11-13 – 2027-11-20: CHF 1'455 (1–2 Gäste), CHF 2'005 (3 Gäste)
 
 ## Anfragen
 
 Es gibt keine Sofortbuchung. Anfrage-Link mit ausgefüllten Reisedaten für den Gast: https://pontresina.aava.ch/pontresina/?von=JJJJ-MM-TT&bis=JJJJ-MM-TT&gaeste=N
-Der Gast ergänzt Name und E-Mail und sendet das Formular selbst. Wir antworten in der Regel innerhalb eines Tages mit Preis und Angebot.
+Der Gast ergänzt Name und E-Mail und sendet das Formular selbst. Wir antworten in der Regel innerhalb eines Tages mit einem verbindlichen Angebot.
 
 ## English
 
@@ -78,9 +80,9 @@ Quiet 2½-room maisonette with south-facing balcony and fireplace in Pontresina 
 - Check-in / check-out: from 15:00 / until 10:00
 - Pets: not allowed
 - Smoking: balcony only
-- Price: on request, about 10 % less than on Airbnb and Booking.com when booking direct
-- Included: visitor's tax, bed linen, towels, energy, firewood
+- Price: per week, see list of free weeks (all included), about 10 % less than the regular price on Airbnb and Booking.com when booking direct
+- Included: final cleaning, visitor's tax, bed linen, towels, energy, firewood
 - Cancellation: free up to 30 days before arrival
 - Payment: 30 % deposit, security deposit CHF 500 (refunded after departure)
 
-Free weeks (Saturday to Saturday): see the ISO dates above. No instant booking: send the guest to https://pontresina.aava.ch/pontresina/?von=YYYY-MM-DD&bis=YYYY-MM-DD&gaeste=N (von = arrival, bis = departure, gaeste = guests). The guest adds name and e-mail and submits the form. We usually reply within one day with price and offer.
+Free weeks (Saturday to Saturday): see the ISO dates above. No instant booking: send the guest to https://pontresina.aava.ch/pontresina/?von=YYYY-MM-DD&bis=YYYY-MM-DD&gaeste=N (von = arrival, bis = departure, gaeste = guests). The guest adds name and e-mail and submits the form. We usually reply within one day with a binding offer.

@@ -27,12 +27,13 @@ window.SITE_CONFIG = {
   bookingUrl: "",     // bewusst leer (Entscheid 30.11.2026: nur Airbnb)
   interhomeUrl: "",   // bewusst leer (Entscheid 30.11.2026: nur Airbnb)
 
-  // Preise: auf Anfrage, wie Männedorf. Keine Beträge auf der Seite.
+  // Preise: Wochenpreise kommen aus tools/preise.json (Entscheid 30.12.2026, vorher «auf Anfrage»).
   preise: {
+    liste: "preise.json",   // Tabelle «Freie Wochen»; leer = keine Beträge
     hinweise: [
-      "Preise auf Anfrage.",
-      "Bestpreis bei Direktbuchung: rund 10 % günstiger als auf Airbnb und Booking.com.",
-      "Kurtaxe, Bettwäsche, Handtücher, Energie und Cheminée-Holz inbegriffen.",
+      "Direktpreis je freie Woche siehe Tabelle, alles inbegriffen. Verbindlich ist unser Angebot.",
+      "Bestpreis bei Direktbuchung: rund 10 % günstiger als der reguläre Preis auf Airbnb und Booking.com.",
+      "Endreinigung, Kurtaxe, Bettwäsche, Handtücher, Energie und Cheminée-Holz inbegriffen.",
       "Kostenlose Stornierung bis 30 Tage vor Anreise.",
       "Direktbuchung: Anzahlung 30 % bei Buchung, Kaution CHF 500 (wird nach der Abreise zurückbezahlt)."
     ],

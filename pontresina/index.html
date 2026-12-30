@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="assets/style.css?v=20261212" rel="stylesheet"/>
+<link href="assets/style.css?v=20261230b" rel="stylesheet"/>
 <link rel="manifest" href="buchen.webmanifest">
 <link rel="apple-touch-icon" href="../icons/buchen-180.png">
 <link rel="icon" type="image/png" href="../icons/buchen-192.png">
@@ -124,7 +124,8 @@
 </section>
 <section data-needs="preise" id="preise">
 <h2 data-i18n="t65">Preise</h2>
-<ul class="prices" id="price-list"><!--KI-PREIS--><li>Preise auf Anfrage.</li><li>Bestpreis bei Direktbuchung: rund 10 % günstiger als auf Airbnb und Booking.com.</li><li>Kurtaxe, Bettwäsche, Handtücher, Energie und Cheminée-Holz inbegriffen.</li><li>Kostenlose Stornierung bis 30 Tage vor Anreise.</li><li>Direktbuchung: Anzahlung 30 % bei Buchung, Kaution CHF 500 (wird nach der Abreise zurückbezahlt).</li><!--/KI-PREIS--></ul>
+<div id="week-prices" hidden=""></div>
+<ul class="prices" id="price-list"><!--KI-PREIS--><li>Direktpreis je freie Woche siehe Tabelle, alles inbegriffen. Verbindlich ist unser Angebot.</li><li>Bestpreis bei Direktbuchung: rund 10 % günstiger als der reguläre Preis auf Airbnb und Booking.com.</li><li>Endreinigung, Kurtaxe, Bettwäsche, Handtücher, Energie und Cheminée-Holz inbegriffen.</li><li>Kostenlose Stornierung bis 30 Tage vor Anreise.</li><li>Direktbuchung: Anzahlung 30 % bei Buchung, Kaution CHF 500 (wird nach der Abreise zurückbezahlt).</li><!--/KI-PREIS--></ul>
 <a class="btn btn-block" data-i18n="t66" href="#anfrage">Bestpreis anfragen</a>
 </section>
 <section id="belegung">
@@ -135,7 +136,7 @@
 <span class="note" id="cal-stand"></span>
 <button aria-label="Spätere Monate" id="cal-next" type="button">›</button>
 </div>
-<div class="calendar" id="calendar"><!--KI-FREI--><p>Freie Wochen (Samstag bis Samstag):</p><ul><li>09.01.2027 – 16.01.2027</li><li>16.01.2027 – 23.01.2027</li><li>23.01.2027 – 30.01.2027</li><li>06.02.2027 – 13.02.2027</li><li>06.03.2027 – 13.03.2027</li><li>13.03.2027 – 20.03.2027</li><li>20.03.2027 – 27.03.2027</li><li>27.03.2027 – 03.04.2027</li><li>03.04.2027 – 10.04.2027</li><li>10.04.2027 – 17.04.2027</li><li>17.04.2027 – 24.04.2027</li><li>24.04.2027 – 01.05.2027</li><li>01.05.2027 – 08.05.2027</li><li>08.05.2027 – 15.05.2027</li><li>15.05.2027 – 22.05.2027</li><li>22.05.2027 – 29.05.2027</li><li>29.05.2027 – 05.06.2027</li><li>05.06.2027 – 12.06.2027</li><li>12.06.2027 – 19.06.2027</li><li>19.06.2027 – 26.06.2027</li><li>26.06.2027 – 03.07.2027</li><li>28.08.2027 – 04.09.2027</li><li>04.09.2027 – 11.09.2027</li><li>11.09.2027 – 18.09.2027</li><li>18.09.2027 – 25.09.2027</li><li>25.09.2027 – 02.10.2027</li><li>02.10.2027 – 09.10.2027</li><li>09.10.2027 – 16.10.2027</li><li>16.10.2027 – 23.10.2027</li><li>23.10.2027 – 30.10.2027</li><li>30.10.2027 – 06.11.2027</li><li>06.11.2027 – 13.11.2027</li><li>13.11.2027 – 20.11.2027</li></ul><!--/KI-FREI--></div>
+<div class="calendar" id="calendar"><!--KI-FREI--><p>Freie Wochen (Samstag bis Samstag):</p><ul><li>09.01.2027 – 16.01.2027: CHF 1&#x27;960 (1–2 Gäste), CHF 2&#x27;510 (3 Gäste)</li><li>16.01.2027 – 23.01.2027: CHF 1&#x27;770 (1–2 Gäste), CHF 2&#x27;320 (3 Gäste)</li><li>23.01.2027 – 30.01.2027: CHF 2&#x27;210 (1–2 Gäste), CHF 2&#x27;760 (3 Gäste)</li><li>06.02.2027 – 13.02.2027: CHF 3&#x27;410 (1–2 Gäste), CHF 3&#x27;955 (3 Gäste)</li><li>06.03.2027 – 13.03.2027: CHF 2&#x27;275 (1–2 Gäste), CHF 2&#x27;825 (3 Gäste)</li><li>13.03.2027 – 20.03.2027: CHF 1&#x27;980 (1–2 Gäste), CHF 2&#x27;525 (3 Gäste)</li><li>20.03.2027 – 27.03.2027: CHF 1&#x27;930 (1–2 Gäste), CHF 2&#x27;475 (3 Gäste)</li><li>27.03.2027 – 03.04.2027: CHF 1&#x27;930 (1–2 Gäste), CHF 2&#x27;475 (3 Gäste)</li><li>03.04.2027 – 10.04.2027: CHF 1&#x27;865 (1–2 Gäste), CHF 2&#x27;415 (3 Gäste)</li><li>10.04.2027 – 17.04.2027: CHF 1&#x27;865 (1–2 Gäste), CHF 2&#x27;415 (3 Gäste)</li><li>17.04.2027 – 24.04.2027: CHF 1&#x27;865 (1–2 Gäste), CHF 2&#x27;415 (3 Gäste)</li><li>24.04.2027 – 01.05.2027: CHF 1&#x27;620 (1–2 Gäste), CHF 2&#x27;165 (3 Gäste)</li><li>01.05.2027 – 08.05.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>08.05.2027 – 15.05.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>15.05.2027 – 22.05.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>22.05.2027 – 29.05.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>29.05.2027 – 05.06.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>05.06.2027 – 12.06.2027: CHF 1&#x27;700 (1–2 Gäste), CHF 2&#x27;245 (3 Gäste)</li><li>12.06.2027 – 19.06.2027: CHF 1&#x27;770 (1–2 Gäste), CHF 2&#x27;320 (3 Gäste)</li><li>19.06.2027 – 26.06.2027: CHF 1&#x27;770 (1–2 Gäste), CHF 2&#x27;320 (3 Gäste)</li><li>26.06.2027 – 03.07.2027: CHF 1&#x27;930 (1–2 Gäste), CHF 2&#x27;475 (3 Gäste)</li><li>28.08.2027 – 04.09.2027: CHF 1&#x27;990 (1–2 Gäste), CHF 2&#x27;540 (3 Gäste)</li><li>04.09.2027 – 11.09.2027: CHF 1&#x27;990 (1–2 Gäste), CHF 2&#x27;540 (3 Gäste)</li><li>11.09.2027 – 18.09.2027: CHF 1&#x27;990 (1–2 Gäste), CHF 2&#x27;540 (3 Gäste)</li><li>18.09.2027 – 25.09.2027: CHF 1&#x27;700 (1–2 Gäste), CHF 2&#x27;245 (3 Gäste)</li><li>25.09.2027 – 02.10.2027: CHF 1&#x27;580 (1–2 Gäste), CHF 2&#x27;130 (3 Gäste)</li><li>02.10.2027 – 09.10.2027: CHF 1&#x27;650 (1–2 Gäste), CHF 2&#x27;195 (3 Gäste)</li><li>09.10.2027 – 16.10.2027: CHF 1&#x27;675 (1–2 Gäste), CHF 2&#x27;225 (3 Gäste)</li><li>16.10.2027 – 23.10.2027: CHF 1&#x27;675 (1–2 Gäste), CHF 2&#x27;225 (3 Gäste)</li><li>23.10.2027 – 30.10.2027: CHF 1&#x27;520 (1–2 Gäste), CHF 2&#x27;065 (3 Gäste)</li><li>30.10.2027 – 06.11.2027: CHF 1&#x27;455 (1–2 Gäste), CHF 2&#x27;005 (3 Gäste)</li><li>06.11.2027 – 13.11.2027: CHF 1&#x27;455 (1–2 Gäste), CHF 2&#x27;005 (3 Gäste)</li><li>13.11.2027 – 20.11.2027: CHF 1&#x27;455 (1–2 Gäste), CHF 2&#x27;005 (3 Gäste)</li></ul><!--/KI-FREI--></div>
 <p class="placeholder" data-i18n="t70" hidden="" id="cal-placeholder">
       Der Belegungskalender wird gerade verbunden. Bis dahin zeigt er alle Tage als frei;
       bitte fragen Sie die gewünschten Daten an.
@@ -173,9 +174,9 @@
 <p class="lb-caption"></p>
 <form method="dialog"><button aria-label="Schliessen" class="lb-close">✕</button></form>
 </dialog>
-<script src="assets/i18n.js?v=20261212"></script>
-<script src="config.js?v=20261212"></script>
-<script src="assets/app.js?v=20261230"></script>
+<script src="assets/i18n.js?v=20261230b"></script>
+<script src="config.js?v=20261230b"></script>
+<script src="assets/app.js?v=20261230b"></script>
 <script>/* Menü im Titelbild: beim Scrollen weisse Leiste, auf dem Handy ☰ (12.12.2026) */
 (function(){/* Seite beginnt beim Öffnen immer oben, auch mit altem Link …#anfrage */
 if(location.hash==="#anfrage"){history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration" in history)history.scrollRestoration="manual";window.scrollTo(0,0);window.addEventListener("load",function(){window.scrollTo(0,0)});}})();
