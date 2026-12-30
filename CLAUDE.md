@@ -39,3 +39,7 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 - Ändern sich Fakten oder Preishinweise (`config.js`), auch `tools/ki_fakten.json` nachführen und das Skript laufen lassen.
 - Direktpreise (Entscheid 30.12.2026, ersetzt «auf Anfrage»): einzige Quelle `tools/preise.json` (Airbnb-Nachtpreise). `ki_dateien.py` rechnet je freie Woche (Nächte + Endreinigung + 3. Gast) minus 10 % und schreibt `pontresina/preise.json`, llms.txt und Texte. Bei jeder Preisänderung auf Airbnb `tools/preise.json` nachführen. Männedorf bleibt «auf Anfrage».
 - Anfrage-Link mit Reisedaten: `?von=JJJJ-MM-TT&bis=JJJJ-MM-TT&gaeste=N` füllt nur das Formular, gesendet wird vom Gast. Nur für KI-Assistenten; Bertram gibt weiterhin `/mieten` ohne «?» weiter. Nie an Plattformgäste.
+
+## Google-Suche (30.12.2026)
+- Zielsuchen: «Ferienwohnung Pontresina von privat» bzw. «Unterkunft Männedorf von privat». Die Begriffe stehen bewusst in Titel, Beschreibung, Zeile über der H1, H1 und Gastgeber-Text (alle vier Sprachen) – beim Umformulieren erhalten.
+- In `#gallery` stehen 8 Fotos als normale Bilder für Google; `app.js` ersetzt sie sofort durch die Galerie. Ändern sich die ersten Fotos in `config.js`, auch dort und in den Strukturdaten (`image`) nachführen.
