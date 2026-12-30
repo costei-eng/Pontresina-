@@ -24,10 +24,13 @@ jobs:
           ICAL_PONTRESINA_VRBO: ${{ secrets.ICAL_PONTRESINA_VRBO }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python .github/scripts/belegung.py
+      - name: Freie Wochen für KI-Assistenten (llms.txt, mieten, Startseite)
+        continue-on-error: true   # darf die Belegung nie blockieren
+        run: python tools/ki_dateien.py
       - name: Speichern, falls geändert
         if: always()
         run: |
           git config user.name "Belegung-Bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in pontresina/belegung.json pontresina/aufenthalte.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in pontresina/belegung.json pontresina/aufenthalte.json llms.txt mieten/index.html pontresina/index.html; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Belegung aktualisiert" && git push)
