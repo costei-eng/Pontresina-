@@ -1,0 +1,26 @@
+name: Meldung ans Handy (ntfy)
+# Fertige Texte aus tools/meldung.py. Nur Daten eingeben, nie Gastnamen (öffentliches Repo).
+on:
+  workflow_dispatch:
+    inputs:
+      vorlage:
+        type: choice
+        description: Vorlage
+        options: [neu, storno, verschoben, nuki_fehler, ohne_app, mail_fehlt, checkin_fehlt]
+      an: {description: "Anreise JJJJ-MM-TT", required: true}
+      ab: {description: "Abreise JJJJ-MM-TT", required: true}
+      test: {type: boolean, description: "Als TEST kennzeichnen", default: true}
+permissions:
+  contents: read
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          V: ${{ inputs.vorlage }}
+          AN: ${{ inputs.an }}
+          AB: ${{ inputs.ab }}
+          T: ${{ inputs.test && '--test' || '' }}
+        run: python3 tools/meldung.py "$V" "$AN" "$AB" $T
