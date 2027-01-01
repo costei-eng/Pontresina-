@@ -26,6 +26,15 @@ jobs:
           CLAUDE_TOKEN: ${{ secrets.CLAUDE_TOKEN }}
           CLAUDE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_011VH8wwgYYVssd1L19yVh6Z/fire
         run: python .github/scripts/belegung.py
+      - name: Männedorf - neue Buchungen an Claude melden
+        if: always()
+        continue-on-error: true   # darf Pontresina nie blockieren
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_TOKEN }}
+          CLAUDE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_011VH8wwgYYVssd1L19yVh6Z/fire
+          MAENNEDORF_AN: "nein"   # «ja», sobald der Auftragstext Männedorf kennt
+        run: python .github/scripts/maennedorf.py
       - name: Freie Wochen für KI-Assistenten (llms.txt, mieten, Startseite)
         continue-on-error: true   # darf die Belegung nie blockieren
         run: python tools/ki_dateien.py
@@ -34,5 +43,5 @@ jobs:
         run: |
           git config user.name "Belegung-Bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in pontresina/belegung.json pontresina/aufenthalte.json pontresina/preise.json llms.txt mieten/index.html pontresina/index.html; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in pontresina/belegung.json pontresina/aufenthalte.json tools/maennedorf_start.json pontresina/preise.json llms.txt mieten/index.html pontresina/index.html; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Belegung aktualisiert" && git push)

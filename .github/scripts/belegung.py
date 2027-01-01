@@ -114,14 +114,14 @@ def melden(nachricht):
         print(f"Push nicht gesendet ({type(e).__name__})")
 
 
-def claude_starten(anlass, an, ab):
+def claude_starten(anlass, an, ab, objekt="Pontresina"):
     """Startet den Claude-Auftrag (Journal, Kalender, Nuki). Nur Anlass und Daten, keine Namen.
     True = gestartet. Ohne Schlüssel (Secret CLAUDE_TOKEN) passiert nichts."""
     token, url = os.environ.get("CLAUDE_TOKEN", "").strip(), os.environ.get("CLAUDE_URL", "").strip()
     if not token or not url:
         print(f"Claude nicht gestartet ({anlass}): kein Schlüssel hinterlegt")
         return False
-    text = f"ANLASS={anlass} OBJEKT=Pontresina ANREISE={an} ABREISE={ab}"
+    text = f"ANLASS={anlass} OBJEKT={objekt} ANREISE={an} ABREISE={ab}"
     req = urllib.request.Request(url, method="POST", data=json.dumps({"text": text}).encode("utf-8"),
                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                                           "anthropic-version": "2023-06-01",
@@ -133,8 +133,8 @@ def claude_starten(anlass, an, ab):
         return True
     except Exception as e:  # Token und Adresse nie ausgeben
         print(f"Claude NICHT gestartet ({anlass}): {type(e).__name__} {getattr(e, 'code', '')}")
-        melden({"title": "Pontresina: Claude-Start fehlgeschlagen", "priority": 4, "tags": ["warning"],
-                "message": f"{anlass} {an} bis {ab}. Bitte in Claude «Buchungen Pontresina prüfen» schreiben."})
+        melden({"title": f"{objekt}: Claude-Start fehlgeschlagen", "priority": 4, "tags": ["warning"],
+                "message": f"{anlass} {an} bis {ab}. Bitte in Claude «Buchungen {objekt} prüfen» schreiben."})
         return False
 
 
