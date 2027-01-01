@@ -2,7 +2,7 @@ name: Belegung aktualisieren
 
 on:
   schedule:
-    - cron: "17 */4 * * *"   # alle 4 Stunden
+    - cron: "47 * * * *"   # stündlich (Entscheid 01.01.2027, vorher alle 4 Stunden)
   workflow_dispatch: {}       # von Hand starten: Actions -> Belegung aktualisieren -> Run workflow
 
 permissions:

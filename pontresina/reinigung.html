@@ -88,7 +88,7 @@ async function lade() {
   const e = lies(SPEICHER, {});
   const heute = new Date().toISOString().slice(0, 10);
   const st = new Date(d.stand);
-  document.getElementById("stand").textContent = `Stand ${pad(st.getDate())}.${pad(st.getMonth()+1)}. ${pad(st.getHours())}:${pad(st.getMinutes())} · aktualisiert alle 4 Std.`;
+  document.getElementById("stand").textContent = `Stand ${pad(st.getDate())}.${pad(st.getMonth()+1)}. ${pad(st.getHours())}:${pad(st.getMinutes())} · aktualisiert stündlich`;
   const offen = document.getElementById("offen"), alle = document.getElementById("alle");
   offen.innerHTML = ""; alle.innerHTML = "";
   const kuenftig = d.aufenthalte.filter(a => a.ab >= heute);
