@@ -5,7 +5,8 @@ Aufruf: python3 tools/meldung.py <vorlage> <anreise JJJJ-MM-TT> <abreise JJJJ-MM
 Gesendet wird nur an Bertram. WhatsApp und Portalnachrichten schickt er selbst ab.
 """
 import json, os, sys, urllib.parse, urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 WT = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 AIRBNB = "https://www.airbnb.ch/hosting/messages"
@@ -55,10 +56,18 @@ def bauen(vorlage, an, ab, test=False):
     return m
 
 
+def faellig(vorlage, an, heute):
+    """«Check-in fehlt» nur einmal, 2 Tage vor der Anreise (Entscheid 01.01.2027). Alles andere immer."""
+    return vorlage != "checkin_fehlt" or (an - heute).days == 2
+
+
 def main(a):
     m = bauen(a[0], date.fromisoformat(a[1]), date.fromisoformat(a[2]), "--test" in a)
     if "--zeigen" in a:
         print(json.dumps(m, ensure_ascii=False, indent=1))
+        return
+    if "--test" not in a and not faellig(a[0], date.fromisoformat(a[1]), datetime.now(ZoneInfo("Europe/Zurich")).date()):
+        print("nicht gesendet: Check-in-Erinnerung nur 2 Tage vor der Anreise")
         return
     m["topic"] = os.environ["NTFY_TOPIC"].strip()
     req = urllib.request.Request("https://ntfy.sh", data=json.dumps(m).encode(), method="POST",
