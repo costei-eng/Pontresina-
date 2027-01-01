@@ -48,4 +48,4 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 ## Buchungsprozess (Entscheid 01.01.2027)
 - `.github/scripts/belegung.py` erkennt neue, stornierte und anstehende Aufenthalte und startet damit den Claude-Auftrag (Secret `CLAUDE_TOKEN`): `neu`, `storno`, `zugang` (2 Tage vor Anreise, am Vortag als Kontrolle). Gemerkt in `pontresina/aufenthalte.json`, Feld `zugang`. Test: Workflow «Claude-Start testen».
 - Meldungen ans Handy nur über `tools/meldung.py` (ntfy, sieben Vorlagen) bzw. Workflow «Meldung ans Handy». Öffentliches Repo: nie Gastnamen, Mailadressen oder Codes in Eingaben, Texten oder Protokollen.
-- «Check-in fehlt» meldet `tools/meldung.py` nur 2 Tage vor der Anreise, am Vortag nicht mehr (Entscheid 01.01.2027).
+- «Check-in fehlt» meldet `tools/meldung.py` nur 2 Tage vor der Anreise, am Vortag nicht mehr (Entscheid 01.01.2027). Ist die Mailadresse bekannt, legt der Lauf 2 Tage vorher zugleich die Zugangsmail als Outlook-Entwurf ab; sie enthält denselben Check-in-Hinweis (Vorlagen im OneDrive-Nuki-Ordner).

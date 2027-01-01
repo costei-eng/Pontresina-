@@ -32,6 +32,7 @@ VORLAGEN = {
     "checkin_fehlt": ("Online-Check-in fehlt", "Gast",
                       "Am {an_tag} seid ihr bei uns in Pontresina. Für die Gästemeldung an die Gemeinde fehlen uns noch "
                       "eure Angaben, das dauert 2 Minuten: https://pontresina.aava.ch/checkin-airbnb\n"
+                      "Alternativ füllt ihr bitte vor Ort die Formulare im Block im Regal von Hand aus.\n"
                       "Herzliche Grüsse\nBertram und Samira"),
 }
 
