@@ -44,3 +44,7 @@ Statische Gästeseiten (GitHub Pages), Sprache der Arbeit: Deutsch (Schweizer Sc
 ## Google-Suche (30.12.2026)
 - Zielsuchen: «Ferienwohnung Pontresina von privat» bzw. «Unterkunft Männedorf von privat». Die Begriffe stehen bewusst in Titel, Beschreibung, Zeile über der H1, H1 und Gastgeber-Text (alle vier Sprachen) – beim Umformulieren erhalten.
 - In `#gallery` stehen 8 Fotos als normale Bilder für Google; `app.js` ersetzt sie sofort durch die Galerie. Ändern sich die ersten Fotos in `config.js`, auch dort und in den Strukturdaten (`image`) nachführen.
+
+## Buchungsprozess (Entscheid 01.01.2027)
+- `.github/scripts/belegung.py` erkennt neue, stornierte und anstehende Aufenthalte und startet damit den Claude-Auftrag (Secret `CLAUDE_TOKEN`): `neu`, `storno`, `zugang` (2 Tage vor Anreise, am Vortag als Kontrolle). Gemerkt in `pontresina/aufenthalte.json`, Feld `zugang`. Test: Workflow «Claude-Start testen».
+- Meldungen ans Handy nur über `tools/meldung.py` (ntfy, sieben Vorlagen) bzw. Workflow «Meldung ans Handy». Öffentliches Repo: nie Gastnamen, Mailadressen oder Codes in Eingaben, Texten oder Protokollen.

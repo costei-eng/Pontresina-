@@ -12,6 +12,9 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import meldung  # fertige Texte für ntfy
+
 OBJEKTE = {
     "pontresina": ["ICAL_PONTRESINA_AIRBNB", "ICAL_PONTRESINA_BOOKING", "ICAL_PONTRESINA_INTERHOME", "ICAL_PONTRESINA_VRBO"],
 }
@@ -98,17 +101,53 @@ def zusammenfassen(quellen, heute):
     return [[s, e] for s, e in sorted(fertig)]
 
 
-def melden(titel, text, klick):
+def melden(nachricht):
+    """Meldung (dict nach ntfy-Format) ans Handy. Fehler nie das Programm abbrechen lassen."""
     thema = os.environ.get("NTFY_TOPIC", "").strip()
     if not thema:
         return
-    req = urllib.request.Request(f"https://ntfy.sh/{thema}", data=text.encode("utf-8"), method="POST",
-                                 headers={"Title": titel.encode("utf-8").decode("latin-1", "replace"),
-                                          "Click": klick, "Tags": "broom"})
+    req = urllib.request.Request("https://ntfy.sh", method="POST", headers={"Content-Type": "application/json"},
+                                 data=json.dumps(dict(nachricht, topic=thema)).encode("utf-8"))
     try:
         urllib.request.urlopen(req, timeout=20)
     except Exception as e:
         print(f"Push nicht gesendet ({type(e).__name__})")
+
+
+def claude_starten(anlass, an, ab):
+    """Startet den Claude-Auftrag (Journal, Kalender, Nuki). Nur Anlass und Daten, keine Namen.
+    True = gestartet. Ohne Schlüssel (Secret CLAUDE_TOKEN) passiert nichts."""
+    token, url = os.environ.get("CLAUDE_TOKEN", "").strip(), os.environ.get("CLAUDE_URL", "").strip()
+    if not token or not url:
+        print(f"Claude nicht gestartet ({anlass}): kein Schlüssel hinterlegt")
+        return False
+    text = f"ANLASS={anlass} OBJEKT=Pontresina ANREISE={an} ABREISE={ab}"
+    req = urllib.request.Request(url, method="POST", data=json.dumps({"text": text}).encode("utf-8"),
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                          "anthropic-version": "2023-06-01",
+                                          "anthropic-beta": "experimental-cc-routine-2026-04-01"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        print(f"Claude gestartet: {text}")
+        return True
+    except Exception as e:  # Token und Adresse nie ausgeben
+        print(f"Claude NICHT gestartet ({anlass}): {type(e).__name__} {getattr(e, 'code', '')}")
+        melden({"title": "Pontresina: Claude-Start fehlgeschlagen", "priority": 4, "tags": ["warning"],
+                "message": f"{anlass} {an} bis {ab}. Bitte in Claude «Buchungen Pontresina prüfen» schreiben."})
+        return False
+
+
+def zugaenge_starten(aufenthalte_liste, alte, heute):
+    """2 Tage vor Anreise Check-in, Mailadresse und Nuki-Zugang, am Vortag nochmals als Kontrolle.
+    Merkt sich je Aufenthalt die schon gestarteten Tage, damit jeder Lauf nur einmal startet."""
+    for a in aufenthalte_liste:
+        erledigt = list((alte.get((a["an"], a["ab"])) or {}).get("zugang", []))
+        tage = (date.fromisoformat(a["an"]) - heute).days
+        if tage in (1, 2) and tage not in erledigt and claude_starten("zugang", a["an"], a["ab"]):
+            erledigt.append(tage)
+        if erledigt:
+            a["zugang"] = erledigt
 
 
 def reinigung(ordner, quellen, heute):
@@ -139,6 +178,8 @@ def reinigung(ordner, quellen, heute):
             storniert.append(a)
     storniert = [{"an": a["an"], "ab": a["ab"], "seit": a.get("seit", jetzt)} for a in storniert]
     storniert = list({(a["an"], a["ab"]): a for a in storniert}.values())
+    if alt is not None:
+        zugaenge_starten(neu, alte, heute)
     daten = {"stand": jetzt, "aufenthalte": neu, "storniert": storniert}
     if alt and alt.get("aufenthalte") == neu and alt.get("storniert") == storniert:
         return
@@ -149,22 +190,22 @@ def reinigung(ordner, quellen, heute):
         return
     d = lambda x: date.fromisoformat(x).strftime("%d.%m.")
     dy = lambda x: date.fromisoformat(x).strftime("%d.%m.%Y")
-    wa = lambda t: "https://wa.me/?text=" + urllib.parse.quote(t)
-    gruss = "\nLiebe Grüsse\nBertram"
+    tag = date.fromisoformat
     # Beginn in der Vergangenheit = nie eine neue Buchung, nur Rest einer Kalendersperre -> keine Meldung
     neue = [a for a in neu if (a["an"], a["ab"]) not in alte and a["an"] >= heute.isoformat()]
     stornos = [a for a in storniert if (a["an"], a["ab"]) in alte]
     if len(neue) + len(stornos) > 2:  # sieht nach Kalender-Umstellung aus, nicht nach echten Buchungen
         zeilen = [f"neu {d(a['an'])}-{dy(a['ab'])}" for a in neue] + [f"weg {d(a['an'])}-{dy(a['ab'])}" for a in stornos]
-        melden("Pontresina: viele Kalenderänderungen - NICHT an Ana senden, bitte prüfen",
-               "\n".join(zeilen), "https://pontresina.aava.ch/pontresina/reinigung.html")
+        melden({"title": "Pontresina: viele Kalenderänderungen, bitte prüfen", "tags": ["warning"],
+                "message": "Nicht an Ana senden.\n" + "\n".join(zeilen),
+                "click": "https://pontresina.aava.ch/pontresina/reinigung.html"})
         return
     for a in neue:
-        text = f"Hallo Ana\nWir haben eine Buchung vom {d(a['an'])}-{dy(a['ab'])}\nBitte um Reinigung am {dy(a['ab'])}{gruss}"
-        melden("Neue Buchung Pontresina - an Ana senden", text, wa(text))
+        melden(meldung.bauen("neu", tag(a["an"]), tag(a["ab"])))
+        claude_starten("neu", a["an"], a["ab"])
     for a in stornos:
-        text = f"Hallo Ana\nDie Buchung vom {d(a['an'])}-{dy(a['ab'])} wurde storniert. Die Reinigung am {dy(a['ab'])} entfällt.{gruss}"
-        melden("Storno Pontresina - an Ana senden", text, wa(text))
+        melden(meldung.bauen("storno", tag(a["an"]), tag(a["ab"])))
+        claude_starten("storno", a["an"], a["ab"])
 
 
 def main():

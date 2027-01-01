@@ -1,0 +1,22 @@
+name: Claude-Start testen
+# Prüft den Startschlüssel (Secret CLAUDE_TOKEN): startet den Claude-Auftrag mit ANLASS=test, der nichts ändert.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_TOKEN }}
+          CLAUDE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_011VH8wwgYYVssd1L19yVh6Z/fire
+        run: |
+          python3 - <<'P'
+          import sys
+          sys.path.insert(0, ".github/scripts")
+          import belegung
+          sys.exit(0 if belegung.claude_starten("test", "2027-01-30", "2027-02-06") else 1)
+          P
